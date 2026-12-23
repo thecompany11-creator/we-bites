@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>we-bites.pk — 8-Month Master Project Plan &amp; Command Center</title>
+<style>
+  :root {
+    --navy: #0F172A;
+    --navy-2: #1E293B;
+    --navy-3: #334155;
+    --canvas: #F8FAFC;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --text: #0F172A;
+    --muted: #64748B;
+    --accent: #F97316;
+    --accent-dark: #EA580C;
+    --accent-soft: #FFF7ED;
+
+    /* Status tokens */
+    --st-done: #10B981;
+    --st-prog: #0EA5E9;
+    --st-todo: #94A3B8;
+    --st-risk: #F59E0B;
+    --st-blk: #EF4444;
+
+    /* Swimlane tokens */
+    --lane-legal: #6366F1;
+    --lane-tech: #0EA5E9;
+    --lane-hr: #EC4899;
+    --lane-fleet: #F97316;
+    --lane-rest: #10B981;
+    --lane-mkt: #8B5CF6;
+
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13.5px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  button, select, input { font-family: inherit; }
+
+  /* ===== TOP HEADER ===== */
+  .topbar {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    color: #F8FAFC;
+    padding: 16px 20px 14px;
+    border-bottom: 3px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1680px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #F97316, #EA580C);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: #fff;
+    letter-spacing: -0.5px;
+    box-shadow: 0 4px 12px rgba(249,115,22,0.35);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: #94A3B8;
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #F1F5F9; border-color: var(--border-strong); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn-dark {
+    background: rgba(255,255,255,0.08);
+    color: #F8FAFC;
+    border-color: rgba(255,255,255,0.18);
+  }
+  .btn-dark:hover { background: rgba(255,255,255,0.16); }
+
+  /* ===== PERSPECTIVE SWITCHER ===== */
+  .mode-bar {
+    max-width: 1680px;
+    margin: 14px auto 0;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .segmented {
+    display: inline-flex;
+    background: #E2E8F0;
+    padding: 3px;
+    border-radius: 10px;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: #334155;
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .seg-btn.active {
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.2);
+  }
+  .mobile-view-toggle {
+    display: none;
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .container {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 14px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ===== KPI ROW ===== */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+  .kpi-card.green::before { background: var(--st-done); }
+  .kpi-card.blue::before { background: var(--st-prog); }
+  .kpi-card.indigo::before { background: var(--lane-legal); }
+  .kpi-card.amber::before { background: var(--st-risk); }
+  .kpi-card.pink::before { background: var(--lane-hr); }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--muted);
+  }
+  .kpi-val {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 4px;
+    color: var(--navy);
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ===== CARDS & PANELS ===== */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .panel-head {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #F8FAFC;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .panel-head h2 {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-body { padding: 14px 16px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+  .badge-done { background: #DCFCE7; color: #065F46; }
+  .badge-prog { background: #E0F2FE; color: #075985; }
+  .badge-todo { background: #F1F5F9; color: #475569; }
+  .badge-risk { background: #FEF3C7; color: #92400E; }
+  .badge-blk  { background: #FEE2E2; color: #991B1B; }
+  .badge-cp   { background: #FFF7ED; color: #C2410C; border: 1px solid #FDBA74; }
+
+  /* ===== INVESTOR PANEL ===== */
+  .gates-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .gate-card {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .gate-card.unlocked { border-top: 3px solid var(--st-done); background: #F0FDF4; }
+  .gate-card.active   { border-top: 3px solid var(--st-risk); background: #FFFBEB; }
+  .gate-card.locked   { border-top: 3px solid var(--st-todo); }
+  .gate-title { font-size: 12.5px; font-weight: 800; color: var(--navy); display:flex; justify-content:space-between; gap:6px; align-items:center; }
+  .gate-amt { font-size: 15px; font-weight: 800; color: var(--accent-dark); }
+  .gate-list { margin: 4px 0 0; padding-left: 16px; font-size: 11.2px; color: #334155; }
+  .gate-list li { margin-bottom: 3px; }
+  .gate-list li.pass { color: #065F46; font-weight: 600; }
+
+  .burn-meter {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-strong);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .meter-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--navy-2);
+  }
+  .meter-track {
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  /* ===== HR PANEL ===== */
+  .waves-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .wave-card {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px 12px;
+    background: #fff;
+    border-top: 3px solid var(--lane-hr);
+  }
+  .wave-card h3 {
+    margin: 0 0 3px;
+    font-size: 12.5px;
+    color: var(--navy);
+  }
+  .wave-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+  .wave-card ul {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 11.2px;
+    color: #334155;
+  }
+  .wave-card li { margin-bottom: 3px; }
+  .sla-strip {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #FDF2F8;
+    border: 1px solid #FBCFE8;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    font-size: 11.5px;
+    color: #831843;
+  }
+
+  /* ===== CRITICAL PATH STRIP ===== */
+  .cp-strip {
+    background: #0F172A;
+    color: #F8FAFC;
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cp-chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+  }
+  .cp-node {
+    background: rgba(249,115,22,0.18);
+    border: 1px solid rgba(249,115,22,0.55);
+    color: #FED7AA;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .cp-node:hover { background: var(--accent); color: #fff; }
+  .cp-arrow { color: #64748B; font-weight: 700; }
+
+  /* ===== FILTER & SIMULATOR TOOLBAR ===== */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .ctrl {
+    border: 1px solid var(--border-strong);
+    background: #F8FAFC;
+    color: var(--text);
+    border-radius: 7px;
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .sim-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: #FFF7ED;
+    border: 1px solid #FED7AA;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #9A3412;
+  }
+  .sim-box input[type="range"] {
+    accent-color: var(--accent);
+    width: 140px;
+    cursor: pointer;
+  }
+
+  /* ===== SWIMLANE GANTT MATRIX ===== */
+  .gantt-wrap {
+    overflow-x: auto;
+    position: relative;
+    background: #fff;
+  }
+  .gantt-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    min-width: 1280px;
+    table-layout: fixed;
+  }
+  .gantt-table th,
+  .gantt-table td {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+    vertical-align: middle;
+  }
+  .col-task {
+    width: 340px;
+    min-width: 340px;
+    position: sticky;
+    left: 0;
+    z-index: 12;
+    background: #fff;
+    border-right: 2px solid var(--border-strong) !important;
+  }
+  thead .col-task {
+    z-index: 20;
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11.5px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .phase-hdr {
+    background: #1E293B;
+    color: #E2E8F0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 4px;
+    text-align: center;
+    letter-spacing: 0.3px;
+  }
+  .phase-hdr.p0 { background: #0F172A; color: #FDBA74; }
+  .phase-hdr.p1 { background: #1E293B; color: #BAE6FD; }
+  .wk-hdr {
+    background: #F1F5F9;
+    color: #334155;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 6px 2px;
+    text-align: center;
+    width: 62px;
+    position: relative;
+  }
+  .wk-hdr.gate-col {
+    background: #FEF3C7;
+    color: #92400E;
+  }
+  .lane-row td {
+    background: #F8FAFC;
+    padding: 7px 12px;
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--navy);
+    border-top: 2px solid var(--border-strong);
+  }
+  .lane-row .col-task {
+    background: #F1F5F9;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lane-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .task-row:hover td { background: #F8FAFC; }
+  .task-row:hover .col-task { background: #F8FAFC; }
+  .task-row.dimmed { opacity: 0.3; }
+  .task-cell-info {
+    padding: 6px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .task-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .task-id {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--navy);
+    background: #E2E8F0;
+    padding: 1px 5px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .task-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #0F172A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+  .task-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .gantt-grid-td {
+    position: relative;
+    height: 44px;
+    background-image: linear-gradient(to right, transparent 0%, transparent 100%);
+  }
+  .gantt-grid-td.gate-bg {
+    background: rgba(254, 243, 199, 0.35);
+  }
+  .bar-container {
+    position: relative;
+    height: 44px;
+    padding: 0;
+  }
+  .gantt-bar {
+    position: absolute;
+    top: 8px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.18);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    z-index: 4;
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .gantt-bar:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    z-index: 9;
+  }
+  .gantt-bar.st-done { box-shadow: inset 0 0 0 2px #10B981; }
+  .gantt-bar.st-risk { box-shadow: inset 0 0 0 2px #F59E0B; }
+  .gantt-bar.st-blk  { box-shadow: inset 0 0 0 2px #EF4444; background: repeating-linear-gradient(45deg,#EF4444,#EF4444 6px,#DC2626 6px,#DC2626 12px) !important; }
+  .gantt-bar .bar-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 5px;
+    flex-shrink: 0;
+    background: #fff;
+  }
+  .today-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #EF4444;
+    z-index: 8;
+    pointer-events: none;
+  }
+  .today-flag {
+    position: sticky;
+    top: 0;
+    transform: translateX(-50%);
+    background: #EF4444;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 3px;
+    white-space: nowrap;
+    display: inline-block;
+  }
+  .gate-diamond {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #F59E0B;
+    border: 1px solid #92400E;
+    transform: rotate(45deg);
+    margin-left: 3px;
+    vertical-align: middle;
+  }
+
+  /* ===== MOBILE AGENDA VIEW ===== */
+  .agenda-wrap {
+    display: none;
+    padding: 12px;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .agenda-group {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .agenda-group-head {
+    background: var(--navy);
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+  }
+  .agenda-item {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .agenda-item:last-child { border-bottom: none; }
+  .agenda-item:hover { background: #F8FAFC; }
+
+  /* ===== DRAWER MODAL ===== */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 60;
+    display: none;
+    justify-content: flex-end;
+  }
+  .drawer-backdrop.open { display: flex; }
+  .drawer {
+    width: min(460px, 100vw);
+    height: 100%;
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .drawer-head {
+    background: var(--navy);
+    color: #fff;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .drawer-head h3 { margin: 4px 0 0; font-size: 15px; }
+  .drawer-close {
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .drawer-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .detail-box {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .detail-box label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .detail-box span { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+  .status-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .st-btn {
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .st-btn.active.done { background: #ECFDF5; border-color: var(--st-done); color: #065F46; }
+  .st-btn.active.prog { background: #F0F9FF; border-color: var(--st-prog); color: #075985; }
+  .st-btn.active.todo { background: #F1F5F9; border-color: var(--st-todo); color: #334155; }
+  .st-btn.active.blk  { background: #FEF2F2; border-color: var(--st-blk); color: #991B1B; }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    align-items: center;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .legend-swatch { width: 10px; height: 10px; border-radius: 3px; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 1180px) {
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gates-grid, .waves-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gates-grid, .waves-grid, .burn-meter { grid-template-columns: 1fr; }
+    .mobile-view-toggle { display: inline-flex; }
+    .col-task { width: 220px; min-width: 220px; }
+    .topbar { padding: 12px 14px; }
+    .mode-bar, .container { padding-left: 14px; padding-right: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">wb</div>
+      <div>
+        <h1>we-bites.pk — 8-Month Master Project Plan &amp; Command Center</h1>
+        <p>Rawalpindi &amp; Islamabad (Twin Cities) · 60-Day Compliance Pilot (W1–W8) + 6-Month Scale-Up (M1–M6) · Ring-Fenced Capital: PKR 60.0M</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-dark" id="btnReset">↺ Reset Demo Statuses</button>
+      <button class="btn btn-primary" id="btnExportCsv">⬇ Export Master 48-Task CSV</button>
+    </div>
+  </div>
+</header>
+
+<div class="mode-bar">
+  <div class="segmented" role="tablist" aria-label="Stakeholder Perspective">
+    <button class="seg-btn active" data-mode="all">All-In-One Command View</button>
+    <button class="seg-btn" data-mode="investor">Investor Governance View</button>
+    <button class="seg-btn" data-mode="hr">HR &amp; Operations Execution View</button>
+  </div>
+  <div class="segmented mobile-view-toggle" role="tablist" aria-label="Mobile Layout">
+    <button class="seg-btn active" data-mview="gantt">Horizontal Gantt</button>
+    <button class="seg-btn" data-mview="agenda">Mobile Agenda View</button>
+  </div>
+</div>
+
+<main class="container">
+  <!-- KPI ROW -->
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <!-- INVESTOR GOVERNANCE PANEL -->
+  <section class="panel" id="investorPanel">
+    <div class="panel-head">
+      <h2>📊 Investor Progress &amp; Capital Tranche Governance <span class="badge badge-risk">PKR 60.0M Ring-Fenced</span></h2>
+      <span class="badge badge-done" id="gate1Badge">Gate 1 Readiness: 0 / 5 Criteria</span>
+    </div>
+    <div class="panel-body">
+      <div class="gates-grid" id="gatesGrid"></div>
+      <div class="burn-meter" id="burnMeter"></div>
+    </div>
+  </section>
+
+  <!-- HR & HIRING PANEL -->
+  <section class="panel" id="hrPanel">
+    <div class="panel-head">
+      <h2>👥 HR Staggered Hiring Waves &amp; Fleet Onboarding <span class="badge badge-prog">4 → 14 → 21 → 24 Corporate Staff · 320 Riders</span></h2>
+      <span class="badge badge-todo" id="hrProgressBadge">HR Milestones: 0 / 7</span>
+    </div>
+    <div class="panel-body">
+      <div class="waves-grid">
+        <div class="wave-card">
+          <h3>Wave 1 — Pilot Core Team</h3>
+          <div class="wave-meta num">Weeks 1–2 · 4 Staff · ~PKR 425k/mo</div>
+          <ul>
+            <li>City Ops &amp; Dispatch Lead (1)</li>
+            <li>Senior Full-Stack / DevOps Eng (1)</li>
+            <li>Vendor Acquisition Exec (1)</li>
+            <li>Pilot Rider Fleet Captain (1)</li>
+          </ul>
+        </div>
+        <div class="wave-card">
+          <h3>Wave 2 — Scale-Up Launch Surge</h3>
+          <div class="wave-meta num">W7–W9 / M1 · +10 (14 Total) · ~PKR 1.95M/mo</div>
+          <ul>
+            <li>Mobile Dev (1) &amp; QA / AppSec Eng (1)</li>
+            <li>24/7 Support Agents (5)</li>
+            <li>Zone Fleet Captain — ISB (1)</li>
+            <li>Restaurant Account Managers (2)</li>
+          </ul>
+        </div>
+        <div class="wave-card">
+          <h3>Wave 3 — Rawalpindi Expansion</h3>
+          <div class="wave-meta num">M2–M4 · +7 (21 Total) · ~PKR 2.65M/mo</div>
+          <ul>
+            <li>Support Agents — Batch 2 (3)</li>
+            <li>Fleet Captains — Bahria &amp; DHA (2)</li>
+            <li>Commercial Sales Exec — RWP (1)</li>
+            <li>FBR/PRA Tax &amp; Payout Accountant (1)</li>
+          </ul>
+        </div>
+        <div class="wave-card">
+          <h3>Wave 4 — Full 10-Zone Coverage</h3>
+          <div class="wave-meta num">M5–M6 · +3 (24 Total) · ~PKR 3.15M/mo</div>
+          <ul>
+            <li>Support Agents — Batch 3 (2)</li>
+            <li>Quick Commerce / Dark-Store Lead (1)</li>
+            <li>Semi-annual EOBI &amp; HR Audit</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sla-strip">
+        <strong>Mandatory Pre-Boarding SLA (24 Staff + 320 Riders):</strong>
+        <span>✓ NADRA CNIC Verification</span>
+        <span>✓ Police Character Certificate</span>
+        <span>✓ Guarantor Form (COD Cash Handling)</span>
+        <span>✓ Signed Employment / Indemnity Contract</span>
+        <span>✓ EOBI / PESSI Social Security</span>
+        <span>✓ 2-Day SOP &amp; Hygiene Certification</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRITICAL PATH DEPENDENCY STRIP -->
+  <section class="cp-strip">
+    <div style="font-size:11.5px;font-weight:800;color:#F97316;letter-spacing:0.3px;">ZERO-SLACK CRITICAL PATH:</div>
+    <div class="cp-chain">
+      <span class="cp-node" data-jump="L-01">L-01 SECP / NTN</span><span class="cp-arrow">→</span>
+      <span class="cp-node" data-jump="L-02">L-02 Corp Bank &amp; HQ</span><span class="cp-arrow">→</span>
+      <span class="cp-node" data-jump="T-05">T-05 Gateway Sandbox</span><span class="cp-arrow">→</span>
+      <span class="cp-node" data-jump="T-07">T-07 VAPT Cyber Audit</span><span class="cp-arrow">→</span>
+      <span class="cp-node" data-jump="T-08">T-08 Live Payment Keys</span><span class="cp-arrow">→</span>
+      <span class="cp-node" data-jump="M-03">M-03 Gate 1 (PKR 36.5M)</span>
+    </div>
+  </section>
+
+  <!-- FILTER & TIMELINE SIMULATOR TOOLBAR -->
+  <section class="toolbar">
+    <div class="filters">
+      <select class="ctrl" id="fltLane" aria-label="Filter by Swimlane">
+        <option value="all">All 6 Swimlanes</option>
+        <option value="legal">1. Legal, Banking, IP &amp; Food</option>
+        <option value="tech">2. Tech, Cloud, PCI &amp; Cyber</option>
+        <option value="hr">3. HR, Hiring &amp; Office HQ</option>
+        <option value="fleet">4. Fleet &amp; Rider Ops</option>
+        <option value="rest">5. Restaurant Supply &amp; Growth</option>
+        <option value="mkt">6. Marketing, Support &amp; Gates</option>
+      </select>
+      <select class="ctrl" id="fltPhase" aria-label="Filter by Phase">
+        <option value="all">All Phases (W1–M6)</option>
+        <option value="p0">Phase 0: 60-Day Pilot (W1–W8)</option>
+        <option value="p1">Phase 1: Scale-Up (M1–M6)</option>
+      </select>
+      <select class="ctrl" id="fltStatus" aria-label="Filter by Status">
+        <option value="all">All Statuses</option>
+        <option value="done">Completed</option>
+        <option value="prog">In Progress</option>
+        <option value="todo">Not Started / Upcoming</option>
+        <option value="blk">Blocked</option>
+      </select>
+      <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;cursor:pointer;">
+        <input type="checkbox" id="fltCp" /> Critical Path Only
+      </label>
+    </div>
+    <div class="sim-box">
+      <span>TODAY Cursor:</span>
+      <input type="range" id="simSlider" min="0" max="14" value="2" />
+      <span class="num" id="simLabel">W3 (Pilot)</span>
+    </div>
+  </section>
+
+  <!-- SWIMLANE GANTT MATRIX -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>🗓 Synchronized 6-Swimlane Gantt Matrix <span class="badge badge-todo num" id="taskCountBadge">48 Tasks</span></h2>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--st-done)"></span>Completed</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--st-prog)"></span>In Progress</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--st-todo)"></span>Upcoming</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--st-blk)"></span>Blocked</span>
+        <span class="legend-item"><span class="gate-diamond" style="margin:0"></span>Milestone Gate</span>
+      </div>
+    </div>
+    <div class="gantt-wrap" id="ganttWrap"></div>
+    <div class="agenda-wrap" id="agendaWrap"></div>
+  </section>
+</main>
+
+<!-- TASK DETAIL & ACTION DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drTitle">
+  <div class="drawer">
+    <div class="drawer-head">
+      <div>
+        <span class="badge badge-cp" id="drId">L-01</span>
+        <h3 id="drTitle">Task Title</h3>
+      </div>
+      <button class="drawer-close" id="drClose" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="detail-grid">
+        <div class="detail-box"><label>Swimlane</label><span id="drLane">-</span></div>
+        <div class="detail-box"><label>Window</label><span class="num" id="drWindow">-</span></div>
+        <div class="detail-box"><label>Owner</label><span id="drOwner">-</span></div>
+        <div class="detail-box"><label>Budget (PKR)</label><span class="num" id="drBudget">-</span></div>
+        <div class="detail-box"><label>Dependencies</label><span class="num" id="drDeps">-</span></div>
+        <div class="detail-box"><label>Critical Path</label><span id="drCp">-</span></div>
+      </div>
+      <div class="detail-box">
+        <label>Acceptance Criteria / Deliverable Proof</label>
+        <span id="drAc" style="font-weight:500;color:#334155;">-</span>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:7px;">Update Live Task Status</div>
+        <div class="status-pills">
+          <button class="st-btn done" data-set-status="done">✓ Completed</button>
+          <button class="st-btn prog" data-set-status="prog">◐ In Progress</button>
+          <button class="st-btn todo" data-set-status="todo">○ Not Started</button>
+          <button class="st-btn blk"  data-set-status="blk">✕ Blocked</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const COLS = [
+    { key: "W1",   label: "W1",    phase: "p0", gate: "G0" },
+    { key: "W2",   label: "W2",    phase: "p0" },
+    { key: "W3",   label: "W3",    phase: "p0" },
+    { key: "W4",   label: "W4",    phase: "p0" },
+    { key: "W5",   label: "W5",    phase: "p0" },
+    { key: "W6",   label: "W6",    phase: "p0" },
+    { key: "W7",   label: "W7",    phase: "p0" },
+    { key: "W8",   label: "W8",    phase: "p0", gate: "G1" },
+    { key: "M1A",  label: "M1-A",  phase: "p1" },
+    { key: "M1B",  label: "M1-B",  phase: "p1" },
+    { key: "M2",   label: "M2",    phase: "p1" },
+    { key: "M3",   label: "M3",    phase: "p1", gate: "G2" },
+    { key: "M4",   label: "M4",    phase: "p1" },
+    { key: "M5",   label: "M5",    phase: "p1" },
+    { key: "M6",   label: "M6",    phase: "p1", gate: "G3" }
+  ];
+
+  const LANES = [
+    { id: "legal", name: "1. Legal, Banking, Brand IP & Food Authorities", color: "#6366F1" },
+    { id: "tech",  name: "2. Tech, Cloud, PCI-DSS, Data Privacy & Cyber Audit", color: "#0EA5E9" },
+    { id: "hr",    name: "3. HR, Hiring, Training & Office Infrastructure", color: "#EC4899" },
+    { id: "fleet", name: "4. Fleet & Rider Operations", color: "#F97316" },
+    { id: "rest",  name: "5. Restaurant Supply & Commercial Growth", color: "#10B981" },
+    { id: "mkt",   name: "6. Marketing, Support & Financial Gates", color: "#8B5CF6" }
+  ];
+
+  // Start/end indices refer to COLS (0 = W1 ... 7 = W8 ... 14 = M6)
+  const INITIAL_TASKS = [
+    // Swimlane 1: Legal (7)
+    { id: "L-01", lane: "legal", title: "SECP Company Incorporation & FBR NTN", window: "W1", start: 0, end: 0, owner: "Legal Counsel", budget: 45000, deps: "None", cp: true, status: "done", ac: "Certificate of Incorporation, Memorandum/Articles & NTN active." },
+    { id: "L-02", lane: "legal", title: "Corporate Bank Account & HQ Verification", window: "W1–W2", start: 0, end: 1, owner: "Founder / CFO", budget: 0, deps: "L-01, H-01", cp: true, status: "prog", ac: "IBAN live with physical bank officer visit & signing mandates." },
+    { id: "L-03", lane: "legal", title: "IPO Trademark (Classes 39, 43, 9/42) & .pk Lock", window: "W1–W2", start: 0, end: 1, owner: "IP Attorney", budget: 75000, deps: "L-01", cp: false, status: "done", ac: "TM-1 filing receipts & PKNIC domain registrar lock." },
+    { id: "L-04", lane: "legal", title: "Dual Sales Tax Registration (FBR 15% & PRA 16%)", window: "W2", start: 1, end: 1, owner: "Tax Advisor", budget: 30000, deps: "L-01", cp: false, status: "prog", ac: "STRN active for Islamabad FBR & Rawalpindi PRA." },
+    { id: "L-05", lane: "legal", title: "IFA & PFA Aggregator / Delivery Licenses", window: "W2–W5", start: 1, end: 4, owner: "Compliance Lead", budget: 110000, deps: "L-01, H-01", cp: false, status: "todo", ac: "Approved Islamabad Food Authority & Punjab Food Authority certificates." },
+    { id: "L-06", lane: "legal", title: "Privacy Policy, ToS, Refund & Rider COD Indemnity", window: "W3–W4", start: 2, end: 3, owner: "Legal Counsel", budget: 60000, deps: "L-01", cp: false, status: "todo", ac: "Published URLs passing App Store & bank merchant underwriting." },
+    { id: "L-07", lane: "legal", title: "Monthly FBR/PRA Filing, WHT & IPO Follow-Up", window: "M1–M6", start: 8, end: 14, owner: "Tax Accountant", budget: 420000, deps: "L-04", cp: false, status: "todo", ac: "Zero late-filing penalties across 6 dual-jurisdiction cycles." },
+
+    // Swimlane 2: Tech (9)
+    { id: "T-01", lane: "tech", title: "AWS ME Cloud, Managed DB, Backups & WAF", window: "W1", start: 0, end: 0, owner: "Sr. DevOps Eng", budget: 240000, deps: "None", cp: false, status: "done", ac: "me-south-1/me-central-1 VPC, automated snapshots & Cloudflare WAF." },
+    { id: "T-02", lane: "tech", title: "AES-256 Encryption, TLS 1.3, OTP & Admin 2FA", window: "W1–W2", start: 0, end: 1, owner: "Sr. Full-Stack Eng", budget: 150000, deps: "T-01", cp: false, status: "prog", ac: "Column-level encryption for CNIC/IBAN + IP allowlisted admin." },
+    { id: "T-03", lane: "tech", title: "GPS Dual-Tax Checkout & Double-Entry COD Ledger", window: "W2–W3", start: 1, end: 2, owner: "Sr. Full-Stack Eng", budget: 180000, deps: "L-04, T-01", cp: false, status: "todo", ac: "Polygon tax routing verified; immutable ledger reconciles PKR." },
+    { id: "T-04", lane: "tech", title: "One-Tap PII Deletion, Call Masking & GPS Anon", window: "W3", start: 2, end: 2, owner: "Mobile / Backend", budget: 90000, deps: "T-02", cp: false, status: "todo", ac: "24-hr post-delivery GPS purge & masked VoIP/SMS relay." },
+    { id: "T-05", lane: "tech", title: "Safepay/PayFast + JazzCash/Easypaisa Sandbox", window: "W3–W5", start: 2, end: 4, owner: "Payments Eng", budget: 120000, deps: "L-02, T-02", cp: true, status: "todo", ac: "PCI-DSS SAQ-A sandbox & HMAC webhook signature checks pass." },
+    { id: "T-06", lane: "tech", title: "Play Internal Testing & Pilot Zone 1 Soft Launch", window: "W4", start: 3, end: 3, owner: "QA / Release Lead", budget: 50000, deps: "T-03, T-04", cp: false, status: "todo", ac: "All 4 apps build cleanly with crash-free rate >99.2%." },
+    { id: "T-07", lane: "tech", title: "External VAPT Penetration Test (4 Apps + APIs)", window: "W6–W7", start: 5, end: 6, owner: "CREST/P@SHA Firm", budget: 350000, deps: "T-05, T-06", cp: true, status: "todo", ac: "Signed VAPT report with zero critical/high open findings." },
+    { id: "T-08", lane: "tech", title: "VAPT Remediation & Live Payment Keys Activation", window: "W8", start: 7, end: 7, owner: "AppSec + Gateway", budget: 80000, deps: "T-07", cp: true, status: "todo", ac: "Bank risk sign-off & live production keys enabled (Gate 1)." },
+    { id: "T-09", lane: "tech", title: "Order Stacking, Fraud Blocker & 5k Load Test", window: "M2–M4", start: 10, end: 12, owner: "Platform Eng", budget: 650000, deps: "T-08", cp: false, status: "todo", ac: "2-order route stacking live; p95 API latency <220ms at 5k CCU." },
+
+    // Swimlane 3: HR (7)
+    { id: "H-01", lane: "hr", title: "Lease & Fit-Out Central HQ (1,800 sq ft ISB)", window: "W1", start: 0, end: 0, owner: "Founder / Ops", budget: 480000, deps: "None", cp: false, status: "done", ac: "Dual fiber, UPS/generator backup & bank-verifiable lease." },
+    { id: "H-02", lane: "hr", title: "Onboard Wave 1 Core Team (4) + Micro-Hub #1", window: "W1–W2", start: 0, end: 1, owner: "HR / City Ops Lead", budget: 850000, deps: "H-01", cp: false, status: "prog", ac: "4 core staff contracted, CNIC/police vetted & seated." },
+    { id: "H-03", lane: "hr", title: "2-Day SOP, COD Cash & Hygiene Certification", window: "W3", start: 2, end: 2, owner: "City Ops Lead", budget: 70000, deps: "H-02", cp: false, status: "todo", ac: "100% pilot staff & captains pass COD reconciliation exam." },
+    { id: "H-04", lane: "hr", title: "Wave 2 Hiring Surge (+10 = 14 Corporate Staff)", window: "W7–W8", start: 6, end: 7, owner: "HR Lead", budget: 2400000, deps: "H-02", cp: false, status: "todo", ac: "Support, mobile, QA & account managers signed with EOBI." },
+    { id: "H-05", lane: "hr", title: "Open Micro Rider Cash-Drop Hub #2 (ISB/RWP)", window: "M1", start: 8, end: 9, owner: "City Ops Lead", budget: 270000, deps: "H-01", cp: false, status: "todo", ac: "Dual-side cash drop vault & gear swap active." },
+    { id: "H-06", lane: "hr", title: "Wave 3 Hiring (+7 = 21 Staff) & RWP Captains", window: "M2–M3", start: 10, end: 11, owner: "HR Lead", budget: 4800000, deps: "H-04", cp: false, status: "todo", ac: "Bahria/DHA captains & tax accountant onboarded." },
+    { id: "H-07", lane: "hr", title: "Wave 4 Hiring (+3 = 24 Staff) & EOBI Audit", window: "M5–M6", start: 13, end: 14, owner: "HR Lead", budget: 5900000, deps: "H-06", cp: false, status: "todo", ac: "24/24 corporate headcount active; clean EOBI/PESSI audit." },
+
+    // Swimlane 4: Fleet (6)
+    { id: "F-01", lane: "fleet", title: "Procure Thermal Bags, Jackets, Helmets & Mounts", window: "W2–W3", start: 1, end: 2, owner: "Fleet Captain", budget: 180000, deps: "H-02", cp: false, status: "prog", ac: "Branded gear kit delivered for 18+ pilot riders." },
+    { id: "F-02", lane: "fleet", title: "KYC Vet & Onboard 18 Pilot Riders", window: "W2–W3", start: 1, end: 2, owner: "Fleet Captain", budget: 140000, deps: "L-06, H-03", cp: false, status: "todo", ac: "CNIC, license, police character & guarantor verified." },
+    { id: "F-03", lane: "fleet", title: "Live Pilot Zone 1 Ops (PKR 15k COD Cap)", window: "W4–W8", start: 3, end: 7, owner: "City Ops Lead", budget: 1450000, deps: "F-02, T-06", cp: false, status: "todo", ac: "110+ avg daily orders; <2.5% cash/order leakage." },
+    { id: "F-04", lane: "fleet", title: "Scale Fleet: 75 Riders (M1) → 130 (M2)", window: "M1–M2", start: 8, end: 10, owner: "Zone Captains", budget: 5600000, deps: "F-03, H-04", cp: false, status: "todo", ac: "5 Islamabad zones covered with shift guarantees." },
+    { id: "F-05", lane: "fleet", title: "Rawalpindi Fleet Launch (195 Riders, 7 Zones)", window: "M3", start: 11, end: 11, owner: "RWP Captains", budget: 3800000, deps: "F-04, H-06", cp: false, status: "todo", ac: "Bahria Phases 1–4 & 7–8 active with zero cash backlog." },
+    { id: "F-06", lane: "fleet", title: "Scale to 320 Riders (10 Zones, PKR 145/order)", window: "M4–M6", start: 12, end: 14, owner: "VP Ops", budget: 12400000, deps: "F-05, T-09", cp: false, status: "todo", ac: "Surge bonuses & stacking cut unit delivery cost to PKR 145." },
+
+    // Swimlane 5: Restaurants (5)
+    { id: "R-01", lane: "rest", title: "Sign 30 Anchor Restaurants (0% D1–30 → 15–18%)", window: "W2–W3", start: 1, end: 2, owner: "Vendor Exec", budget: 90000, deps: "L-05", cp: false, status: "prog", ac: "30 signed MOUs, IFA/PFA checks & menu price parity." },
+    { id: "R-02", lane: "rest", title: "Menu Photography, Tablets & <38-Min SLA", window: "W4–W8", start: 3, end: 7, owner: "Vendor Exec", budget: 260000, deps: "R-01, T-06", cp: false, status: "todo", ac: "Live vendor tablets; prep-to-door SLA under 38 mins." },
+    { id: "R-03", lane: "rest", title: "Expand ISB Supply: 110 (M1) → 180 (M2)", window: "M1–M2", start: 8, end: 10, owner: "Account Mgrs", budget: 720000, deps: "R-02, H-04", cp: false, status: "todo", ac: "180 active restaurants across 5 Islamabad zones." },
+    { id: "R-04", lane: "rest", title: "Rawalpindi Supply Surge (260 Restaurants)", window: "M3", start: 11, end: 11, owner: "RWP Sales", budget: 540000, deps: "R-03, H-06", cp: false, status: "todo", ac: "Bahria & DHA anchor chains live with price parity." },
+    { id: "R-05", lane: "rest", title: "400+ Venues, Sponsored Ads & Q-Commerce", window: "M4–M6", start: 12, end: 14, owner: "Commercial Lead", budget: 1480000, deps: "R-04, H-07", cp: false, status: "todo", ac: "10-zone catalog, ad revenue live & 3–7 PM essentials." },
+
+    // Swimlane 6: Marketing & Gates (6)
+    { id: "M-01", lane: "mkt", title: "Gate 0 Release: Ring-Fence PKR 60M (3.5/36.5/20)", window: "W1", start: 0, end: 0, owner: "Board / CFO", budget: 0, deps: "L-02", cp: false, status: "done", ac: "Tranche 1 (PKR 3.5M) unlocked; Reserve (20M) untouched." },
+    { id: "M-02", lane: "mkt", title: "WhatsApp API Helpdesk & Hyperlocal Pilot Ads", window: "W3–W4", start: 2, end: 3, owner: "Growth Lead", budget: 320000, deps: "R-01, T-06", cp: false, status: "todo", ac: "QR table-tents, geo-fenced ads & 3-order vouchers live." },
+    { id: "M-03", lane: "mkt", title: "Gate 1 Audit: Unlock Tranche 2 (PKR 36.5M)", window: "W8", start: 7, end: 7, owner: "Investors / CFO", budget: 0, deps: "T-08, L-05, F-03", cp: true, status: "todo", ac: "5/5 criteria green: VAPT, live keys, IFA/PFA, ≥150/d, <2.5%." },
+    { id: "M-04", lane: "mkt", title: "Digital Payments & ISB Scale (420 → 780/day)", window: "M1–M2", start: 8, end: 10, owner: "Growth + Support", budget: 2950000, deps: "M-03, T-08", cp: false, status: "todo", ac: "24/7 support live; >45% digital checkout trend." },
+    { id: "M-05", lane: "mkt", title: "RWP Launch Blitz & Pass (1,250 → 1,850/day)", window: "M3–M4", start: 11, end: 12, owner: "VP Growth", budget: 4600000, deps: "F-05, R-04", cp: false, status: "todo", ac: "Gate 2 (7 zones, 1,250/d) cleared on schedule." },
+    { id: "M-06", lane: "mkt", title: "Scale to 3,300/day & Gate 3 Break-Even", window: "M5–M6", start: 13, end: 14, owner: "CEO / CFO", budget: 5400000, deps: "M-05, R-05", cp: false, status: "todo", ac: "~PKR 113.8M GMV run-rate; PKR 32.7M+ cash/reserve intact." }
+  ];
+
+  const STORAGE_KEY = "webites_plan_v1";
+  let tasks = loadTasks();
+  let state = {
+    mode: "all",
+    mview: "gantt",
+    lane: "all",
+    phase: "all",
+    status: "all",
+    cpOnly: false,
+    todayIdx: 2, // W3
+    activeTaskId: null
+  };
+
+  function loadTasks() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        return INITIAL_TASKS.map(t => ({ ...t, status: saved[t.id] || t.status }));
+      }
+    } catch (_) {}
+    return INITIAL_TASKS.map(t => ({ ...t }));
+  }
+
+  function saveStatuses() {
+    const map = {};
+    tasks.forEach(t => { map[t.id] = t.status; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
+  }
+
+  const fmtPkr = n => "PKR " + (n / 1e6 >= 1 ? (n / 1e6).toFixed(2) + "M" : Math.round(n / 1000) + "k");
+  const laneById = id => LANES.find(l => l.id === id) || { name: id, color: "#64748B" };
+  const statusLabel = s => ({ done: "Completed", prog: "In Progress", todo: "Upcoming", blk: "Blocked" }[s] || s);
+  const statusBadge = s => ({ done: "badge-done", prog: "badge-prog", todo: "badge-todo", blk: "badge-blk" }[s] || "badge-todo");
+function isTaskDone(id) {
+    const t = tasks.find(x => x.id === id);
+    return t && t.status === "done";
+  }
+
+  function computeMetrics() {
+    const total = tasks.length;
+    const done = tasks.filter(t => t.status === "done").length;
+    const prog = tasks.filter(t => t.status === "prog").length;
+    const blk  = tasks.filter(t => t.status === "blk").length;
+    const pctDone = Math.round((done / total) * 100);
+    const pctWeighted = Math.round(((done + prog * 0.45) / total) * 100);
+
+    const cpTasks = tasks.filter(t => t.cp);
+    const cpDone = cpTasks.filter(t => t.status === "done").length;
+    const cpPct = Math.round((cpDone / cpTasks.length) * 100);
+
+    const budgetTotal = tasks.reduce((s, t) => s + t.budget, 0);
+    const budgetCommitted = tasks.reduce((s, t) => {
+      if (t.status === "done") return s + t.budget;
+      if (t.status === "prog") return s + t.budget * 0.5;
+      return s;
+    }, 0);
+    const burnPct = Math.min(100, Math.round((budgetCommitted / Math.max(1, budgetTotal)) * 100));
+
+    const timeElapsedPct = Math.round(((state.todayIdx + 1) / COLS.length) * 100);
+
+    // Gate 1 5 mandatory checks
+    const g1Checks = [
+      isTaskDone("T-07"),
+      isTaskDone("T-08"),
+      isTaskDone("L-05") && isTaskDone("L-03"),
+      isTaskDone("F-03") && isTaskDone("R-02"),
+      isTaskDone("M-02") && isTaskDone("F-03")
+    ];
+    const g1Pass = g1Checks.filter(Boolean).length;
+
+    const hrTasks = tasks.filter(t => t.lane === "hr");
+    const hrDone = hrTasks.filter(t => t.status === "done").length;
+
+    // Headcount wave estimate based on timeline cursor
+    let headcount = 4;
+    if (state.todayIdx >= 13) headcount = 24;
+    else if (state.todayIdx >= 10) headcount = 21;
+    else if (state.todayIdx >= 6) headcount = 14;
+
+    return { total, done, prog, blk, pctDone, pctWeighted, cpPct, budgetTotal, budgetCommitted, burnPct, timeElapsedPct, g1Pass, hrDone, hrTotal: hrTasks.length, headcount };
+  }
+
+  function renderKpis(m) {
+    const cards = state.mode === "investor" ? [
+      { cls: "indigo", lbl: "Ring-Fenced Capital", val: "PKR 60.0M", sub: "3.5M T1 · 36.5M T2 · 20M Reserve" },
+      { cls: "amber",  lbl: "Gate 1 Readiness", val: `${m.g1Pass} / 5`, sub: "Unlocks PKR 36.5M Tranche 2" },
+      { cls: "green",  lbl: "Critical Path Done", val: `${m.cpPct}%`, sub: "Zero-slack regulatory & VAPT" },
+      { cls: "blue",   lbl: "WBS Committed Burn", val: fmtPkr(m.budgetCommitted), sub: `${m.burnPct}% of WBS allocation` },
+      { cls: "",       lbl: "Gate 3 Target GMV", val: "PKR 113.8M", sub: "3,300 orders/day · 10 zones" },
+      { cls: "green",  lbl: "Reserve Protection", val: "PKR 20.0M", sub: "Untouched through Month 6" }
+    ] : state.mode === "hr" ? [
+      { cls: "pink",   lbl: "Active Corp Staff", val: `${m.headcount} / 24`, sub: "4 → 14 → 21 → 24 waves" },
+      { cls: "amber",  lbl: "Target Rider Fleet", val: "320 Riders", sub: "18 pilot → 320 Twin Cities" },
+      { cls: "green",  lbl: "HR Milestones", val: `${m.hrDone} / ${m.hrTotal}`, sub: "HQ, hubs, SOP & EOBI audits" },
+      { cls: "blue",   lbl: "COD Cash Cap", val: "PKR 15,000", sub: "Hard in-app rider limit" },
+      { cls: "",       lbl: "Prep-to-Door SLA", val: "< 38 min", sub: "Target COD leakage < 2.5%" },
+      { cls: "green",  lbl: "Task Completion", val: `${m.pctDone}%`, sub: `${m.done} done · ${m.blk} blocked` }
+    ] : [
+      { cls: "",       lbl: "Overall WBS Progress", val: `${m.pctDone}%`, sub: `${m.done}/${m.total} done · ${m.prog} active` },
+      { cls: "amber",  lbl: "Gate 1 Readiness", val: `${m.g1Pass} / 5`, sub: "Unlocks PKR 36.5M Tranche 2" },
+      { cls: "indigo", lbl: "WBS Budget Load", val: fmtPkr(m.budgetTotal), sub: `${fmtPkr(m.budgetCommitted)} committed` },
+      { cls: "pink",   lbl: "Corp Headcount", val: `${m.headcount} / 24`, sub: "320 riders at Month 6" },
+      { cls: "blue",   lbl: "Timeline Elapsed", val: `${m.timeElapsedPct}%`, sub: `Cursor: ${COLS[state.todayIdx].label}` },
+      { cls: m.blk ? "amber" : "green", lbl: "Blocked Tasks", val: `${m.blk}`, sub: m.blk ? "Needs immediate escalation" : "No active blockers" }
+    ];
+
+    document.getElementById("kpiGrid").innerHTML = cards.map(c => `
+      <div class="kpi-card ${c.cls}">
+        <div class="kpi-label">${c.lbl}</div>
+        <div class="kpi-val num">${c.val}</div>
+        <div class="kpi-sub">${c.sub}</div>
+      </div>
+    `).join("");
+  }
+
+  function renderInvestorPanel(m) {
+    const g1Unlocked = m.g1Pass === 5;
+    const g2Unlocked = isTaskDone("F-05") && isTaskDone("R-04") && isTaskDone("M-05");
+    const g3Unlocked = isTaskDone("M-06") && isTaskDone("F-06") && isTaskDone("R-05");
+
+    const gates = [
+      {
+        cls: "unlocked",
+        badge: '<span class="badge badge-done">UNLOCKED</span>',
+        title: "Gate 0 · Day 1",
+        amt: "PKR 3.5M (5.8%)",
+        items: [
+          { ok: isTaskDone("M-01"), txt: "Tranche 1 ring-fenced for 60-day pilot" },
+          { ok: isTaskDone("L-01"), txt: "SECP & NTN incorporation" },
+          { ok: isTaskDone("H-01"), txt: "HQ lease & pilot setup" }
+        ]
+      },
+      {
+        cls: g1Unlocked ? "unlocked" : "active",
+        badge: g1Unlocked ? '<span class="badge badge-done">READY</span>' : '<span class="badge badge-risk">HARD GO/NO-GO</span>',
+        title: "Gate 1 · End W8 (Day 60)",
+        amt: "PKR 36.5M (60.8%)",
+        items: [
+          { ok: isTaskDone("T-07"), txt: "Clean external VAPT cyber audit" },
+          { ok: isTaskDone("T-08"), txt: "Live bank/gateway prod keys" },
+          { ok: isTaskDone("L-05") && isTaskDone("L-03"), txt: "IFA & PFA licenses + IPO TM-1" },
+          { ok: isTaskDone("F-03") && isTaskDone("R-02"), txt: "≥150 daily orders in pilot zone" },
+          { ok: isTaskDone("M-02") && isTaskDone("F-03"), txt: "<2.5% COD cash/order leakage" }
+        ]
+      },
+      {
+        cls: g2Unlocked ? "unlocked" : "locked",
+        badge: g2Unlocked ? '<span class="badge badge-done">MET</span>' : '<span class="badge badge-todo">GATE 2</span>',
+        title: "Gate 2 · End Month 3",
+        amt: "7 Twin Cities Zones",
+        items: [
+          { ok: isTaskDone("F-05"), txt: "Islamabad + Bahria/DHA RWP active" },
+          { ok: isTaskDone("R-04"), txt: "1,250 daily orders run-rate" },
+          { ok: isTaskDone("M-05"), txt: ">45% digital payment mix" }
+        ]
+      },
+      {
+        cls: g3Unlocked ? "unlocked" : "locked",
+        badge: g3Unlocked ? '<span class="badge badge-done">MET</span>' : '<span class="badge badge-todo">GATE 3</span>',
+        title: "Gate 3 · End Month 6",
+        amt: "Break-Even · 20M Reserve",
+        items: [
+          { ok: isTaskDone("R-05"), txt: "10 zones · 3,300 daily orders" },
+          { ok: isTaskDone("M-06"), txt: "~PKR 113.8M monthly GMV run-rate" },
+          { ok: true, txt: "PKR 20.0M Strategic Reserve intact" }
+        ]
+      }
+    ];
+
+    document.getElementById("gatesGrid").innerHTML = gates.map(g => `
+      <div class="gate-card ${g.cls}">
+        <div class="gate-title"><span>${g.title}</span>${g.badge}</div>
+        <div class="gate-amt num">${g.amt}</div>
+        <ul class="gate-list">
+          ${g.items.map(it => `<li class="${it.ok ? "pass" : ""}">${it.ok ? "✓ " : "○ "}${it.txt}</li>`).join("")}
+        </ul>
+      </div>
+    `).join("");
+
+    document.getElementById("gate1Badge").textContent = `Gate 1 Readiness: ${m.g1Pass} / 5 Criteria`;
+    document.getElementById("gate1Badge").className = `badge ${m.g1Pass === 5 ? "badge-done" : "badge-risk"}`;
+
+    document.getElementById("burnMeter").innerHTML = `
+      <div>
+        <div class="meter-label"><span>8-Month Timeline Elapsed</span><span class="num">${m.timeElapsedPct}%</span></div>
+        <div class="meter-track"><div class="meter-fill" style="width:${m.timeElapsedPct}%;background:#0F172A;"></div></div>
+      </div>
+      <div>
+        <div class="meter-label"><span>Critical-Path Milestones Done</span><span class="num">${m.cpPct}%</span></div>
+        <div class="meter-track"><div class="meter-fill" style="width:${m.cpPct}%;background:#10B981;"></div></div>
+      </div>
+      <div>
+        <div class="meter-label"><span>WBS Budget Committed vs. Plan</span><span class="num">${m.burnPct}%</span></div>
+        <div class="meter-track"><div class="meter-fill" style="width:${m.burnPct}%;background:#F97316;"></div></div>
+      </div>
+    `;
+  }
+
+  function matchesFilter(t) {
+    if (state.lane !== "all" && t.lane !== state.lane) return false;
+    if (state.phase === "p0" && t.start > 7) return false;
+    if (state.phase === "p1" && t.end < 8) return false;
+    if (state.status !== "all" && t.status !== state.status) return false;
+    if (state.cpOnly && !t.cp) return false;
+    return true;
+  }
+
+  function renderGantt() {
+    const visible = tasks.filter(matchesFilter);
+    document.getElementById("taskCountBadge").textContent = `${visible.length} / ${tasks.length} Tasks`;
+
+    const isLaneHighlighted = laneId => {
+      if (state.mode === "investor") return laneId === "legal" || laneId === "tech" || laneId === "mkt";
+      if (state.mode === "hr") return laneId === "hr" || laneId === "fleet" || laneId === "rest";
+      return true;
+    };
+
+    let thead = `
+      <thead>
+        <tr>
+          <th class="col-task" rowspan="2">WBS Task / Deliverable</th>
+          <th class="phase-hdr p0" colspan="8">Phase 0: 60-Day Compliance &amp; COD Pilot (Weekly)</th>
+          <th class="phase-hdr p1" colspan="7">Phase 1: Twin Cities Scale-Up (M1–M6)</th>
+        </tr>
+        <tr>
+          ${COLS.map((c, idx) => {
+            const gateBadge = c.gate ? `<span class="gate-diamond" title="Milestone ${c.gate}"></span>` : "";
+            const todayFlag = idx === state.todayIdx ? `<div style="font-size:8.5px;color:#EF4444;font-weight:800;">TODAY</div>` : "";
+            return `<th class="wk-hdr ${c.gate ? "gate-col" : ""}">${c.label}${gateBadge}${todayFlag}</th>`;
+          }).join("")}
+        </tr>
+      </thead>
+    `;
+
+    let tbody = "<tbody>";
+    LANES.forEach(lane => {
+      const laneTasks = visible.filter(t => t.lane === lane.id);
+      if (!laneTasks.length) return;
+      const dimmedLane = !isLaneHighlighted(lane.id);
+
+      tbody += `
+        <tr class="lane-row ${dimmedLane ? "dimmed" : ""}">
+          <td class="col-task"><span class="lane-dot" style="background:${lane.color}"></span>${lane.name}</td>
+          <td colspan="${COLS.length}" style="color:var(--muted);font-size:11px;">${laneTasks.length} tasks · Budget ${fmtPkr(laneTasks.reduce((s,x)=>s+x.budget,0))}</td>
+        </tr>
+      `;
+
+      laneTasks.forEach(t => {
+        const span = t.end - t.start + 1;
+        const barLeftPct = (t.start / COLS.length) * 100;
+        const barWidthPct = (span / COLS.length) * 100;
+
+        let cells = "";
+        for (let i = 0; i < COLS.length; i++) {
+          const isToday = i === state.todayIdx;
+          const gateBg = COLS[i].gate ? "gate-bg" : "";
+          cells += `<td class="gantt-grid-td ${gateBg}" style="${isToday ? "border-left:2px solid #EF4444;" : ""}">`;
+          if (i === 0) {
+            cells += `
+              <div class="gantt-bar st-${t.status}" data-open="${t.id}"
+                style="left:calc(${barLeftPct}% + 2px);width:calc(${barWidthPct}% - 4px);background:${lane.color};"
+                title="${t.id}: ${t.title} (${t.window} · ${statusLabel(t.status)})">
+                <span class="bar-status-dot"></span>${t.id} · ${t.window}
+              </div>
+            `;
+          }
+          cells += `</td>`;
+        }
+
+        tbody += `
+          <tr class="task-row ${dimmedLane ? "dimmed" : ""}" data-task-id="${t.id}">
+            <td class="col-task">
+              <div class="task-cell-info" data-open="${t.id}">
+                <div class="task-top">
+                  <span class="task-id">${t.id}</span>
+                  <span class="task-name" title="${t.title}">${t.title}</span>
+                  <span class="badge ${statusBadge(t.status)}">${statusLabel(t.status)}</span>
+                </div>
+                <div class="task-meta">
+                  <span class="num">${t.window}</span>
+                  <span>·</span>
+                  <span>${t.owner}</span>
+                  ${t.cp ? '<span class="badge badge-cp" style="padding:0 5px;font-size:9.5px;">CP</span>' : ""}
+                </div>
+              </div>
+            </td>
+            ${cells}
+          </tr>
+        `;
+      });
+    });
+    tbody += "</tbody>";
+
+    document.getElementById("ganttWrap").innerHTML = `<table class="gantt-table">${thead}${tbody}</table>`;
+
+    // Render Mobile Vertical Milestone Agenda
+    const groups = new Map();
+    visible.forEach(t => {
+      const k = COLS[t.start].label;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(t);
+    });
+    let agendaHtml = "";
+    groups.forEach((list, k) => {
+      agendaHtml += `
+        <div class="agenda-group">
+          <div class="agenda-group-head"><span>Window: ${k}</span><span class="num">${list.length} tasks</span></div>
+          ${list.map(t => {
+            const lane = laneById(t.lane);
+            return `
+              <div class="agenda-item" data-open="${t.id}">
+                <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                  <span><strong class="num">${t.id}</strong> · <strong>${t.title}</strong></span>
+                  <span class="badge ${statusBadge(t.status)}">${statusLabel(t.status)}</span>
+                </div>
+                <div style="font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;">
+                  <span style="color:${lane.color};font-weight:700;">● ${lane.name.split(".")[1] || lane.name}</span>
+                  <span class="num">${t.window}</span>
+                  <span class="num">${fmtPkr(t.budget)}</span>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    });
+    document.getElementById("agendaWrap").innerHTML = agendaHtml || `<div style="color:var(--muted);padding:16px;">No tasks match the current filters.</div>`;
+  }
+
+  function applyLayoutVisibility() {
+    document.getElementById("investorPanel").classList.toggle("hidden", state.mode === "hr");
+    document.getElementById("hrPanel").classList.toggle("hidden", state.mode === "investor");
+
+    const isMobileAgenda = window.innerWidth < 768 && state.mview === "agenda";
+    document.getElementById("ganttWrap").classList.toggle("hidden", isMobileAgenda);
+    document.getElementById("agendaWrap").style.display = isMobileAgenda ? "flex" : "none";
+  }
+
+  function openDrawer(taskId) {
+    const t = tasks.find(x => x.id === taskId);
+    if (!t) return;
+    state.activeTaskId = taskId;
+    const lane = laneById(t.lane);
+
+    document.getElementById("drId").textContent = t.id;
+    document.getElementById("drTitle").textContent = t.title;
+    document.getElementById("drLane").textContent = lane.name;
+    document.getElementById("drWindow").textContent = t.window;
+    document.getElementById("drOwner").textContent = t.owner;
+    document.getElementById("drBudget").textContent = t.budget ? `PKR ${t.budget.toLocaleString()}` : "Ring-Fenced / Gate";
+    document.getElementById("drDeps").textContent = t.deps;
+    document.getElementById("drCp").textContent = t.cp ? "YES (Zero-Slack)" : "Standard";
+    document.getElementById("drAc").textContent = t.ac;
+
+    document.querySelectorAll(".st-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.setStatus === t.status);
+    });
+    document.getElementById("drawerBackdrop").classList.add("open");
+  }
+
+  function closeDrawer() {
+    state.activeTaskId = null;
+    document.getElementById("drawerBackdrop").classList.remove("open");
+  }
+
+  function exportCsv() {
+    const header = ["Task ID","Swimlane","Title","Window","Owner","Budget (PKR)","Dependencies","Critical Path","Status","Acceptance Criteria"];
+    const rows = tasks.map(t => [
+      t.id,
+      laneById(t.lane).name,
+      t.title,
+      t.window,
+      t.owner,
+      t.budget,
+      t.deps,
+      t.cp ? "YES" : "NO",
+      statusLabel(t.status),
+      t.ac
+    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+    const csv = [header.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "we-bites.pk-48-task-project-plan.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function renderAll() {
+    const m = computeMetrics();
+    renderKpis(m);
+    renderInvestorPanel(m);
+    document.getElementById("hrProgressBadge").textContent = `HR Milestones: ${m.hrDone} / ${m.hrTotal}`;
+    renderGantt();
+    applyLayoutVisibility();
+  }
+
+  // Event Listeners
+  document.querySelectorAll("[data-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.mode = btn.dataset.mode;
+      document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("active", b === btn));
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll("[data-mview]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.mview = btn.dataset.mview;
+      document.querySelectorAll("[data-mview]").forEach(b => b.classList.toggle("active", b === btn));
+      applyLayoutVisibility();
+    });
+  });
+
+  ["fltLane", "fltPhase", "fltStatus"].forEach(id => {
+    document.getElementById(id).addEventListener("change", e => {
+      if (id === "fltLane") state.lane = e.target.value;
+      if (id === "fltPhase") state.phase = e.target.value;
+      if (id === "fltStatus") state.status = e.target.value;
+      renderGantt();
+    });
+  });
+  document.getElementById("fltCp").addEventListener("change", e => {
+    state.cpOnly = e.target.checked;
+    renderGantt();
+  });
+
+  const slider = document.getElementById("simSlider");
+  slider.addEventListener("input", e => {
+    state.todayIdx = Number(e.target.value);
+    const col = COLS[state.todayIdx];
+    document.getElementById("simLabel").textContent = `${col.label} (${col.phase === "p0" ? "Pilot" : "Scale"})`;
+    renderAll();
+  });
+
+  document.addEventListener("click", e => {
+    const openEl = e.target.closest("[data-open]");
+    if (openEl) { openDrawer(openEl.dataset.open); return; }
+
+    const jumpEl = e.target.closest("[data-jump]");
+    if (jumpEl) {
+      const id = jumpEl.dataset.jump;
+      const row = document.querySelector(`tr[data-task-id="${id}"]`);
+      if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+      openDrawer(id);
+      return;
+    }
+
+    const stBtn = e.target.closest("[data-set-status]");
+    if (stBtn && state.activeTaskId) {
+      const t = tasks.find(x => x.id === state.activeTaskId);
+      if (t) {
+        t.status = stBtn.dataset.setStatus;
+        saveStatuses();
+        openDrawer(t.id);
+        renderAll();
+      }
+    }
+  });
+
+  document.getElementById("drClose").addEventListener("click", closeDrawer);
+  document.getElementById("drawerBackdrop").addEventListener("click", e => {
+    if (e.target.id === "drawerBackdrop") closeDrawer();
+  });
+
+  document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+  document.getElementById("btnReset").addEventListener("click", () => {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+    tasks = INITIAL_TASKS.map(t => ({ ...t }));
+    renderAll();
+  });
+
+  window.addEventListener("resize", applyLayoutVisibility);
+  renderAll();
+})();
+</script>
+</body>
+</html>

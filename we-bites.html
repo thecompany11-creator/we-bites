@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>we-bites.pk — 8-Month Twin Cities Business Plan &amp; Financial Model</title>
+<style>
+  :root {
+    --navy: #0F172A;
+    --navy-light: #1E293B;
+    --canvas: #F8FAFC;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --muted: #64748B;
+    --orange: #F97316;
+    --orange-dark: #EA580C;
+    --orange-soft: #FFF7ED;
+    --emerald: #10B981;
+    --emerald-soft: #ECFDF5;
+    --amber: #F59E0B;
+    --amber-soft: #FFFBEB;
+    --crimson: #EF4444;
+    --crimson-soft: #FEF2F2;
+    --blue: #2563EB;
+    --blue-soft: #EFF6FF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--canvas);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 14px;
+  }
+  .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+  /* Sticky Executive Top Bar */
+  .exec-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    color: #FFFFFF;
+    border-bottom: 2px solid var(--orange);
+    padding: 10px 18px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+  }
+  .exec-bar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+  }
+  .brand-badge {
+    background: var(--orange);
+    color: #fff;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .brand-sub { font-size: 11px; color: #94A3B8; font-weight: 500; display: block; }
+  .exec-kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .exec-pill {
+    background: var(--navy-light);
+    border: 1px solid #334155;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+  .exec-pill span { color: #94A3B8; display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .exec-pill strong { color: #FFFFFF; font-size: 13px; }
+  .exec-pill strong.ok { color: #34D399; }
+  .exec-pill strong.warn { color: #FBBF24; }
+
+  /* Main Container */
+  .container { max-width: 1320px; margin: 0 auto; padding: 16px; }
+
+  /* Collapsible Snapshot Banner */
+  .snapshot-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--orange);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .snapshot-header {
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .snapshot-header:hover { background: #F8FAFC; }
+  .snapshot-body { padding: 0 16px 16px 16px; border-top: 1px solid var(--border); }
+  .snapshot-body.hidden { display: none; }
+  .snap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .snap-item {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s;
+  }
+  .snap-item:hover { border-color: var(--orange); transform: translateY(-1px); }
+  .snap-item-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    margin-bottom: 4px;
+  }
+  .snap-item h4 { font-size: 13px; margin-bottom: 3px; color: var(--navy); }
+  .snap-item p { font-size: 12px; color: var(--muted); }
+
+  /* Sticky 3-Tab Navigation */
+  .tab-bar {
+    position: sticky;
+    top: 58px;
+    z-index: 90;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 10px 12px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .tab-btn:hover { background: #F1F5F9; color: var(--navy); }
+  .tab-btn.active { background: var(--navy); color: #FFFFFF; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .badge-orange { background: var(--orange-soft); color: var(--orange-dark); }
+  .badge-green { background: var(--emerald-soft); color: #065F46; }
+  .badge-amber { background: var(--amber-soft); color: #92400E; }
+  .badge-red { background: var(--crimson-soft); color: #991B1B; }
+  .badge-blue { background: var(--blue-soft); color: #1E40AF; }
+
+  /* Tranche Progress Bar */
+  .tranche-bar {
+    display: flex;
+    height: 28px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 12px 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .tranche-1 { width: 5.83%; min-width: 72px; background: var(--amber); display: flex; align-items: center; justify-content: center; }
+  .tranche-2 { width: 60.83%; background: var(--orange); display: flex; align-items: center; justify-content: center; }
+  .tranche-3 { width: 33.34%; background: var(--emerald); display: flex; align-items: center; justify-content: center; }
+
+  /* Zone Filter Buttons */
+  .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: #F8FAFC;
+    color: var(--navy);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .zone-card {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    background: #FAFAF9;
+  }
+  .zone-card h4 { font-size: 13.5px; color: var(--navy); margin-bottom: 4px; }
+  .zone-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+
+  /* Tables */
+  .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: #F1F5F9; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  td.right, th.right { text-align: right; }
+  tr.row-highlight { background: #FFF7ED; font-weight: 700; }
+  tr.row-total { background: #F1F5F9; font-weight: 800; }
+
+  /* Accordions */
+  .acc-item { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; overflow: hidden; }
+  .acc-btn {
+    width: 100%;
+    text-align: left;
+    background: #F8FAFC;
+    border: none;
+    padding: 11px 14px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--navy);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .acc-content { padding: 12px 14px; display: none; background: #fff; font-size: 12.5px; }
+  .acc-content.open { display: block; }
+
+  /* Tab 2 Controls & KPIs */
+  .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .control-box { background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .control-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+  .control-box input[type="range"] { width: 100%; accent-color: var(--orange); cursor: pointer; }
+  .control-box input[type="number"] {
+    width: 92px; padding: 3px 6px; border: 1px solid var(--border); border-radius: 5px;
+    font-weight: 700; text-align: right; font-size: 12px;
+  }
+  .btn {
+    padding: 8px 14px; border-radius: 7px; border: 1px solid var(--border);
+    font-weight: 700; font-size: 12px; cursor: pointer; background: #fff; color: var(--navy);
+  }
+  .btn:hover { background: #F1F5F9; }
+  .btn-primary { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .btn-primary:hover { background: var(--orange-dark); }
+  .btn-dark { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .kpi-tile {
+    background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+  }
+  .kpi-tile span { font-size: 11px; color: var(--muted); font-weight: 600; display: block; }
+  .kpi-tile strong { font-size: 18px; color: var(--navy); display: block; margin: 3px 0; }
+  .kpi-tile small { font-size: 11px; color: var(--muted); }
+  canvas { width: 100%; height: 270px; display: block; border: 1px solid var(--border); border-radius: 8px; background: #FFFFFF; }
+
+  /* Tab 3 Checklists & Calculators */
+  .check-row {
+    display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px;
+    border-bottom: 1px solid var(--border); font-size: 12.5px;
+  }
+  .check-row:last-child { border-bottom: none; }
+  .check-row input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--emerald); cursor: pointer; }
+  .progress-track { width: 100%; height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .progress-fill { height: 100%; background: var(--emerald); width: 0%; transition: width 0.2s; }
+  .gate-banner {
+    padding: 14px; border-radius: 10px; font-weight: 800; font-size: 14px; text-align: center; margin-top: 12px;
+  }
+  .gate-pass { background: var(--emerald-soft); color: #065F46; border: 1px solid #10B981; }
+  .gate-hold { background: var(--amber-soft); color: #92400E; border: 1px solid #F59E0B; }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .tab-bar { top: 88px; }
+    .tab-btn { font-size: 11.5px; padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY EXECUTIVE TOP BAR -->
+<header class="exec-bar">
+  <div class="exec-bar-inner">
+    <div class="brand">
+      <span class="brand-badge">we-bites.pk</span>
+      <div>
+        Twin Cities 8-Month Execution Plan
+        <span class="brand-sub">Rawalpindi &amp; Islamabad • Zero Dev CAPEX (4 Apps Owned)</span>
+      </div>
+    </div>
+    <div class="exec-kpis">
+      <div class="exec-pill">
+        <span>Total Capital</span>
+        <strong class="num" id="topTotalCap">PKR 60.00M</strong>
+      </div>
+      <div class="exec-pill">
+        <span>Projected Break-Even</span>
+        <strong class="num ok" id="topBreakeven">Month 5</strong>
+      </div>
+      <div class="exec-pill">
+        <span>M6 Ending Cash + Reserve</span>
+        <strong class="num ok" id="topEndCash">PKR 34.48M</strong>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- COLLAPSIBLE 60-SECOND EXECUTIVE SNAPSHOT & INTERACTIVE TOC -->
+  <div class="snapshot-box">
+    <div class="snapshot-header" onclick="toggleSnapshot()">
+      <span>⚡ 60-Second Executive Snapshot &amp; Interactive Jump-To Table of Contents</span>
+      <span id="snapToggleText" class="badge badge-orange">Collapse ▲</span>
+    </div>
+    <div class="snapshot-body" id="snapshotBody">
+      <div class="snap-grid">
+        <div class="snap-item" onclick="jumpTo('tab1', 'sec-tranches')">
+          <span class="snap-item-tag">1. Capital Ring-Fencing</span>
+          <h4>PKR 60M Split into 3 Strict Tranches</h4>
+          <p>PKR 3.5M 60-Day Pilot • PKR 36.5M Scale-Up (Gate-Locked) • PKR 20.0M Untouched Reserve.</p>
+        </div>
+        <div class="snap-item" onclick="jumpTo('tab1', 'sec-zones')">
+          <span class="snap-item-tag">2. Twin Cities Rollout</span>
+          <h4>10 Hyper-Dense Zones (8–10 sq km)</h4>
+          <p>F-6/F-7 &amp; Bahria Ph-4 to 10 zones across ISB/RWP • 400+ restaurants &amp; 320 riders by M6.</p>
+        </div>
+        <div class="snap-item" onclick="jumpTo('tab3', 'sec-banking')">
+          <span class="snap-item-tag">3. Banking &amp; Cyber Shield</span>
+          <h4>Day 1–60 VAPT, PCI-DSS &amp; Gateways</h4>
+          <p>Parallel COD pilot while completing OWASP VAPT audit &amp; SBP gateway production keys.</p>
+        </div>
+        <div class="snap-item" onclick="jumpTo('tab3', 'sec-compliance')">
+          <span class="snap-item-tag">4. Licenses &amp; Brand IP</span>
+          <h4>IFA, PFA, SECP &amp; IPO Trademark</h4>
+          <p>Dual Islamabad/Punjab food aggregator permits + TM-1 filing across Classes 9, 39, 42 &amp; 43.</p>
+        </div>
+        <div class="snap-item" onclick="jumpTo('tab3', 'sec-tax')">
+          <span class="snap-item-tag">5. Dual-Tax Engine</span>
+          <h4>FBR (15%) vs. PRA (16%) Settlement</h4>
+          <p>Automated jurisdiction split for Islamabad vs. Rawalpindi + interactive order tax calculator.</p>
+        </div>
+        <div class="snap-item" onclick="jumpTo('tab2', 'sec-finmodel')">
+          <span class="snap-item-tag">6. Live Financial Simulator</span>
+          <h4>Operational Break-Even in Month 5</h4>
+          <p>18% blended commission vs. Foodpanda's 25–32% • Interactive sliders &amp; CSV export.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-TAB STICKY NAVIGATION -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="tab1" onclick="switchTab('tab1')">1. Strategy, Ops &amp; Twin Cities Rollout</button>
+    <button class="tab-btn" data-tab="tab2" onclick="switchTab('tab2')">2. Live Financial Model &amp; ROI Simulator</button>
+    <button class="tab-btn" data-tab="tab3" onclick="switchTab('tab3')">3. Banking, Cyber Audit, Licenses &amp; Pilot</button>
+  </nav>
+
+  <!-- ==================== TAB 1 ==================== -->
+  <section id="tab1" class="tab-panel active">
+
+    <!-- Competitive Edge -->
+    <div class="card">
+      <div class="card-title">
+        <span>1.1 Competitive Edge: How we-bites.pk Wins Rawalpindi &amp; Islamabad</span>
+        <span class="badge badge-green">Zero Initial App Dev CAPEX</span>
+      </div>
+      <p class="card-sub">Because all 4 proprietary applications (Customer, Rider, Restaurant Vendor, and Admin Panel) are already owned, 100% of the PKR 60M capital goes directly into regulatory compliance, liquidity reserves, fleet capacity, and hyperlocal customer acquisition.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Strategic Dimension</th>
+              <th>Incumbent Market Leader (Foodpanda)</th>
+              <th>we-bites.pk Twin Cities Advantage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Restaurant Commission</strong></td>
+              <td>25% – 32% + mandatory ad-spend pressure</td>
+              <td><strong>18% blended commission</strong> (15% launch tier for top local brands; 20% standard)</td>
+            </tr>
+            <tr>
+              <td><strong>Menu Price Integrity</strong></td>
+              <td>20%–30% inflated app menu prices to offset fees</td>
+              <td><strong>Zero-Menu-Inflation Clause:</strong> Same-as-dine-in pricing builds instant user trust</td>
+            </tr>
+            <tr>
+              <td><strong>Delivery Radius &amp; SLA</strong></td>
+              <td>Wide 12–16 km dispatch causing cold food (45–60 min)</td>
+              <td><strong>Strict 8–10 sq km micro-zones</strong> with 2-order batching for <strong>&lt;35 min delivery</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Vendor Payout Cycle</strong></td>
+              <td>14–21 day settlement delays with opaque deductions</td>
+              <td><strong>Guaranteed Weekly Wednesday Payouts</strong> backed by our PKR 20M liquidity reserve</td>
+            </tr>
+            <tr>
+              <td><strong>Customer Fee Transparency</strong></td>
+              <td>Layered surge, service, and small-order fees</td>
+              <td><strong>Flat PKR 75 blended delivery/platform fee</strong> (free above PKR 1,500 AOV)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Capital Ring-Fencing -->
+    <div class="card" id="sec-tranches">
+      <div class="card-title">
+        <span>1.2 Capital Ring-Fencing &amp; Governance (PKR 60,000,000)</span>
+        <span class="badge badge-orange">Strict Stage-Gate Release</span>
+      </div>
+      <p class="card-sub">Capital is segregated into three separate bank sub-accounts to prevent premature marketing burn before legal, banking, and cyber compliance are locked in.</p>
+      <div class="tranche-bar">
+        <div class="tranche-1" title="Tranche 1: PKR 3.5M">3.5M</div>
+        <div class="tranche-2" title="Tranche 2: PKR 36.5M">Tranche 2: PKR 36.5M (60.8% Scale-Up)</div>
+        <div class="tranche-3" title="Tranche 3: PKR 20.0M">Tranche 3: PKR 20.0M Reserve (33.3%)</div>
+      </div>
+      <div class="grid-3">
+        <div class="zone-card" style="border-left: 4px solid var(--amber);">
+          <h4>Tranche 1: PKR 3.50M (5.8%)</h4>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;"><strong>Days 1–60 Compliance &amp; COD Pilot:</strong> SECP/FBR/PRA registration, IPO trademark, IFA/PFA licenses, OWASP VAPT cyber audit, HQ lease setup, and 1-zone Cash-on-Delivery pilot.</p>
+          <div class="zone-meta"><span>Unlock: Day 1</span><strong>Status: Active</strong></div>
+        </div>
+        <div class="zone-card" style="border-left: 4px solid var(--orange);">
+          <h4>Tranche 2: PKR 36.50M (60.8%)</h4>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;"><strong>Months 1–6 Twin Cities Scale-Up:</strong> Funds 10-zone expansion, rider onboarding/gear CAPEX (PKR 3.2M), 24/7 support payroll, and targeted customer acquisition vouchers.</p>
+          <div class="zone-meta"><span>Unlock: Day-60 Gate Pass</span><strong>Gate-Locked</strong></div>
+        </div>
+        <div class="zone-card" style="border-left: 4px solid var(--emerald);">
+          <h4>Tranche 3: PKR 20.00M (33.3%)</h4>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;"><strong>Untouched Working Capital Reserve:</strong> Bridges T+3/T+5 payment gateway settlement delays, 5–10% bank rolling reserves, and weekly restaurant payouts.</p>
+          <div class="zone-meta"><span>Unlock: Board Treasury Only</span><strong>Ring-Fenced</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10-Zone Twin Cities Expansion Roadmap -->
+    <div class="card" id="sec-zones">
+      <div class="card-title">
+        <span>1.3 10-Zone Twin Cities Geographic Expansion Roadmap (Pilot → Month 6)</span>
+        <span class="badge badge-blue">Islamabad &amp; Rawalpindi</span>
+      </div>
+      <p class="card-sub">Filter by rollout phase to inspect exact sectors, restaurant density targets, and active fleet allocation across the Twin Cities.</p>
+      <div class="filter-row" id="zoneFilters">
+        <button class="filter-btn active" onclick="filterZones('all', this)">All 10 Zones (M6 Full)</button>
+        <button class="filter-btn" onclick="filterZones('pilot', this)">60-Day Pilot (1 Zone)</button>
+        <button class="filter-btn" onclick="filterZones('m1', this)">Month 1 (3 Zones)</button>
+        <button class="filter-btn" onclick="filterZones('m2', this)">Month 2 (5 Zones)</button>
+        <button class="filter-btn" onclick="filterZones('m3', this)">Month 3 (7 Zones)</button>
+        <button class="filter-btn" onclick="filterZones('m6', this)">Months 4–6 (10 Zones + Q-Comm)</button>
+      </div>
+      <div class="grid-3" id="zoneGrid"></div>
+    </div>
+
+    <!-- Org Structure & Infrastructure -->
+    <div class="card">
+      <div class="card-title">
+        <span>1.4 Office Infrastructure &amp; Headcount Scaling Matrix (14 → 24 Staff)</span>
+        <span class="badge badge-orange">Bank-Verified Physical HQ</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="zone-card">
+          <h4>🏢 Central HQ — G-11 / I-9 Markaz, Islamabad</h4>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">1,800 sq ft commercial floor (PKR 160,000/mo rent) equipped with dual fiber internet (PTCL + Nayatel), 5kVA UPS/generator backup, biometric access, and branded signage—mandatory to pass corporate bank physical site inspections.</p>
+        </div>
+        <div class="zone-card">
+          <h4>🛵 2 Micro Rider Cash-Drop &amp; Gear Hubs</h4>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;"><strong>Hub A:</strong> G-9 Markaz, Islamabad • <strong>Hub B:</strong> Bahria Town Phase 4, Rawalpindi (PKR 45,000/mo combined). Handles thermal bag issuance, rider CNIC/license onboarding, and daily COD cash-drop reconciliation.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Department / Role</th>
+              <th class="right">Pilot (60d)</th>
+              <th class="right">Month 1</th>
+              <th class="right">Month 3</th>
+              <th class="right">Month 6</th>
+              <th class="right">Avg Monthly Cost / Head</th>
+              <th>Core KPI Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tech, Cloud &amp; App Security</strong></td>
+              <td class="right num">2</td>
+              <td class="right num">3</td>
+              <td class="right num">3</td>
+              <td class="right num">3</td>
+              <td class="right num">PKR 165,000</td>
+              <td>99.9% uptime, WAF/VAPT patching, gateway webhooks</td>
+            </tr>
+            <tr>
+              <td><strong>24/7 WhatsApp &amp; In-App Support</strong></td>
+              <td class="right num">3</td>
+              <td class="right num">6</td>
+              <td class="right num">8</td>
+              <td class="right num">10</td>
+              <td class="right num">PKR 62,000</td>
+              <td>&lt;45 sec live chat response, order recovery, rider dispatch</td>
+            </tr>
+            <tr>
+              <td><strong>Field Ops &amp; Fleet Captains</strong></td>
+              <td class="right num">2</td>
+              <td class="right num">3</td>
+              <td class="right num">5</td>
+              <td class="right num">6</td>
+              <td class="right num">PKR 75,000</td>
+              <td>Zone heat-balancing, COD cash-cap audits, SLA &lt;35 min</td>
+            </tr>
+            <tr>
+              <td><strong>Restaurant Sales, Finance &amp; Tax</strong></td>
+              <td class="right num">2</td>
+              <td class="right num">2</td>
+              <td class="right num">4</td>
+              <td class="right num">5</td>
+              <td class="right num">PKR 95,000</td>
+              <td>Vendor acquisition, IFA/PFA checks, FBR/PRA tax filing</td>
+            </tr>
+            <tr class="row-total">
+              <td><strong>Total Active Headcount</strong></td>
+              <td class="right num">9</td>
+              <td class="right num">14</td>
+              <td class="right num">20</td>
+              <td class="right num">24</td>
+              <td class="right num">PKR 1.24M → 2.13M/mo</td>
+              <td>Lean ops ratio: 1 staff per 137 daily orders at M6</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Growth Playbook & Risk Matrix -->
+    <div class="card">
+      <div class="card-title">
+        <span>1.5 Twin Cities Growth Playbook &amp; Operational Risk Controls</span>
+        <span class="badge badge-green">Unit-Economics Protected</span>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">1. Hyperlocal Customer Acquisition &amp; 3-Order Habit Loop <span>+</span></button>
+        <div class="acc-content open">
+          <strong>QR Table-Tent Co-Marketing:</strong> Place branded acrylic QR standees inside our 400+ partner restaurants offering <em>"PKR 250 off your next home order on we-bites.pk"</em>—converting existing dine-in customers at &lt;PKR 180 CAC instead of burning millions on broad social ads.<br>
+          <strong>Tiered 3-Order Welcome Ladder:</strong> Order 1: PKR 200 off (min PKR 900) • Order 2: Free Delivery + PKR 150 off • Order 3: PKR 250 loyalty wallet credit (expires in 10 days to lock retention).
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">2. Rider COD Cash-Cap Auto-Lock &amp; Reconciliation Protocol <span>+</span></button>
+        <div class="acc-content">
+          In Pakistan, 65–75% of initial food orders are Cash-on-Delivery (COD). Our Rider App enforces a hard <strong>PKR 15,000 floating COD wallet limit</strong>. Once a rider holds PKR 15,000 in collected cash, the app automatically pauses new COD dispatch until the rider deposits cash via JazzCash/Easypaisa merchant QR, Raast IBAN, or our G-9/Bahria Ph-4 drop hubs—capping default risk near zero.
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">3. Device-ID Promo Fraud Blocking &amp; Dynamic Rain/Dinner Surge <span>+</span></button>
+        <div class="acc-content">
+          <strong>Anti-Abuse Engine:</strong> Welcome vouchers require unique IMEI/Device-ID + verified Pakistani mobile OTP + non-duplicate delivery pin coordinates, blocking multi-SIM voucher farming.<br>
+          <strong>Dynamic Weather/Peak Surge:</strong> Automatic PKR 35–50 rider bonus during Margalla monsoon downpours or 8:00–10:30 PM dinner peaks, funded by a transparent PKR 40 weather surcharge.
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <!-- ==================== TAB 2 ==================== -->
+  <section id="tab2" class="tab-panel">
+
+    <div class="card" id="sec-finmodel">
+      <div class="card-title">
+        <span>2.1 Interactive Unit Economics &amp; Scale-Up Assumptions</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button class="btn" onclick="applyPreset('conservative')">Conservative</button>
+          <button class="btn btn-primary" onclick="applyPreset('baseline')">Baseline Plan</button>
+          <button class="btn" onclick="applyPreset('aggressive')">Aggressive</button>
+          <button class="btn btn-dark" onclick="exportCSV()">⬇ Download Live CSV</button>
+        </div>
+      </div>
+      <p class="card-sub">Adjust any slider or number box below. Every KPI badge, canvas chart, break-even month, and 8-period financial statement updates instantaneously in real time.</p>
+
+      <div class="controls-grid">
+        <div class="control-box">
+          <div class="control-label">
+            <span>Total Capital (PKR)</span>
+            <input type="number" id="in_cap" value="60000000" step="1000000" min="20000000" max="150000000" oninput="syncControl('cap', 'num')">
+          </div>
+          <input type="range" id="sl_cap" value="60000000" step="1000000" min="20000000" max="150000000" oninput="syncControl('cap', 'range')">
+        </div>
+
+        <div class="control-box">
+          <div class="control-label">
+            <span>Ring-Fenced Reserve (PKR)</span>
+            <input type="number" id="in_res" value="20000000" step="1000000" min="5000000" max="50000000" oninput="syncControl('res', 'num')">
+          </div>
+          <input type="range" id="sl_res" value="20000000" step="1000000" min="5000000" max="50000000" oninput="syncControl('res', 'range')">
+        </div>
+
+        <div class="control-box">
+          <div class="control-label">
+            <span>Average Order Value — AOV (PKR)</span>
+            <input type="number" id="in_aov" value="1150" step="25" min="800" max="2000" oninput="syncControl('aov', 'num')">
+          </div>
+          <input type="range" id="sl_aov" value="1150" step="25" min="800" max="2000" oninput="syncControl('aov', 'range')">
+        </div>
+
+        <div class="control-box">
+          <div class="control-label">
+            <span>Restaurant Commission (%)</span>
+            <input type="number" id="in_comm" value="18" step="0.5" min="10" max="28" oninput="syncControl('comm', 'num')">
+          </div>
+          <input type="range" id="sl_comm" value="18" step="0.5" min="10" max="28" oninput="syncControl('comm', 'range')">
+        </div>
+
+        <div class="control-box">
+          <div class="control-label">
+            <span>Customer Delivery &amp; Fee (PKR)</span>
+            <input type="number" id="in_fee" value="75" step="5" min="0" max="150" oninput="syncControl('fee', 'num')">
+          </div>
+          <input type="range" id="sl_fee" value="75" step="5" min="0" max="150" oninput="syncControl('fee', 'range')">
+        </div>
+
+        <div class="control-box">
+          <div class="control-label">
+            <span>Direct Rider Payout / Order (PKR)</span>
+            <input type="number" id="in_rider" value="145" step="5" min="100" max="220" oninput="syncControl('rider', 'num')">
+          </div>
+          <input type="range" id="sl_rider" value="145" step="5" min="100" max="220" oninput="syncControl('rider', 'range')">
+        </div>
+
+        <div class="control-box">
+          <div class="control-label">
+            <span>Gateway (2.2%), SMS &amp; Map / Order</span>
+            <input type="number" id="in_api" value="23" step="1" min="10" max="50" oninput="syncControl('api', 'num')">
+          </div>
+          <input type="range" id="sl_api" value="23" step="1" min="10" max="50" oninput="syncControl('api', 'range')">
+        </div>
+
+        <div class="control-box">
+          <div class="control-label">
+            <span>Tax &amp; WHT Drag / Order (PKR)</span>
+            <input type="number" id="in_tax" value="12" step="1" min="0" max="40" oninput="syncControl('tax', 'num')">
+          </div>
+          <input type="range" id="sl_tax" value="12" step="1" min="0" max="40" oninput="syncControl('tax', 'range')">
+        </div>
+
+        <div class="control-box">
+          <div class="control-label">
+            <span>Month 6 Target Daily Orders</span>
+            <input type="number" id="in_m6ord" value="3300" step="100" min="1200" max="6500" oninput="syncControl('m6ord', 'num')">
+          </div>
+          <input type="range" id="sl_m6ord" value="3300" step="100" min="1200" max="6500" oninput="syncControl('m6ord', 'range')">
+        </div>
+
+        <div class="control-box">
+          <div class="control-label">
+            <span>Fixed Overhead Multiplier (%)</span>
+            <input type="number" id="in_oh" value="100" step="5" min="70" max="150" oninput="syncControl('oh', 'num')">
+          </div>
+          <input type="range" id="sl_oh" value="100" step="5" min="70" max="150" oninput="syncControl('oh', 'range')">
+        </div>
+
+        <div class="control-box">
+          <div class="control-label">
+            <span>Marketing &amp; Promo Multiplier (%)</span>
+            <input type="number" id="in_mkt" value="100" step="5" min="50" max="160" oninput="syncControl('mkt', 'num')">
+          </div>
+          <input type="range" id="sl_mkt" value="100" step="5" min="50" max="160" oninput="syncControl('mkt', 'range')">
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Dynamic KPI Summary Cards -->
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="kpi-tile">
+        <span>Net Contribution / Order</span>
+        <strong class="num" id="kpi_cm">PKR 102.00</strong>
+        <small id="kpi_cm_pct">8.87% of AOV • Gross Take: PKR 282</small>
+      </div>
+      <div class="kpi-tile">
+        <span>Total 8-Mo Cash Utilized</span>
+        <strong class="num" id="kpi_burn">PKR 25.52M</strong>
+        <small id="kpi_burn_sub">Includes PKR 3.20M Fleet CAPEX</small>
+      </div>
+      <div class="kpi-tile">
+        <span>M6 Ending Cash + Reserve</span>
+        <strong class="num" id="kpi_end">PKR 34.48M</strong>
+        <small id="kpi_res_status">PKR 20.00M Reserve 100% Intact</small>
+      </div>
+      <div class="kpi-tile">
+        <span>Break-Even &amp; M6 GMV Run-Rate</span>
+        <strong class="num" id="kpi_be">Month 5 (1,810/day)</strong>
+        <small id="kpi_gmv_run">Annualized M6 GMV: PKR 1.37B</small>
+      </div>
+    </div>
+
+    <!-- Dual Interactive Canvas Charts -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>2.2 8-Period Revenue, OpEx &amp; Cash Balance Trajectory</span>
+          <span class="badge badge-orange">Hover / Tap Bars for Exact PKR</span>
+        </div>
+        <p class="card-sub">Tracks Net Platform Revenue vs. Total Operating Burn (bars) and Cumulative Cash Remaining (emerald line) from Pilot through Month 6.</p>
+        <canvas id="chartTrajectory" width="600" height="270"></canvas>
+        <div id="chart1Tip" style="font-size:12px;color:var(--navy);font-weight:600;margin-top:8px;min-height:18px;">Move cursor or tap chart points to inspect period figures.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>2.3 Per-Order Unit Economics Waterfall (PKR)</span>
+          <span class="badge badge-green">Live Per-Order Breakdown</span>
+        </div>
+        <p class="card-sub">Visualizes how each customer order converts Gross AOV into Platform Take, deducts Rider, Gateway/API &amp; Tax drag, and yields Net Contribution.</p>
+        <canvas id="chartWaterfall" width="600" height="270"></canvas>
+        <div id="chart2Tip" style="font-size:12px;color:var(--navy);font-weight:600;margin-top:8px;min-height:18px;">Hover or tap any waterfall bar to inspect component values.</div>
+      </div>
+    </div>
+
+    <!-- Full 8-Period Interactive Financial Table -->
+    <div class="card">
+      <div class="card-title">
+        <span>2.4 Full 8-Period Financial Statement (60-Day Pilot + Months 1–6 Scale-Up)</span>
+        <span class="badge badge-blue">All Figures in PKR</span>
+      </div>
+      <p class="card-sub">60-Day Pilot spans 2 months (Days 1–60) at 110 avg daily orders (ramping to ≥150/day by Day 60) before unlocking Tranche 2 for Month 1.</p>
+      <div class="table-wrap">
+        <table id="finTable">
+          <thead>
+            <tr>
+              <th>Line Item (PKR)</th>
+              <th class="right">60d Pilot (2M)</th>
+              <th class="right">Month 1</th>
+              <th class="right">Month 2</th>
+              <th class="right">Month 3</th>
+              <th class="right">Month 4</th>
+              <th class="right">Month 5</th>
+              <th class="right">Month 6</th>
+              <th class="right">6-Mo Scale Total</th>
+            </tr>
+          </thead>
+          <tbody id="finTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+  <!-- ==================== TAB 3 ==================== -->
+  <section id="tab3" class="tab-panel">
+
+    <!-- 3.1 Banking, Payment Gateways & User Data Privacy Challenges -->
+    <div class="card" id="sec-banking">
+      <div class="card-title">
+        <span>3.1 Banking, Payment Gateways &amp; User Data Privacy (Pakistani Reality &amp; Execution)</span>
+        <span class="badge badge-orange">SBP, PECA &amp; PCI-DSS Aligned</span>
+      </div>
+      <p class="card-sub">Built specifically around Pakistani banking onboarding rules, State Bank of Pakistan (SBP) licensed payment aggregators, and data-residency protection.</p>
+
+      <div class="grid-2">
+        <div class="zone-card" style="border-left:4px solid var(--navy);">
+          <h4>1. Corporate Bank Account &amp; Physical Site Visit (Days 1–14)</h4>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">Pakistani commercial banks (HBL, Meezan, Bank Alfalah, UBL) require SECP Incorporation Certificate, FBR NTN, Board Resolution, beneficial ownership KYC, and a <strong>physical site inspection</strong> of our G-11/I-9 Islamabad HQ before activating a corporate IBAN and Raast Merchant ID.</p>
+        </div>
+        <div class="zone-card" style="border-left:4px solid var(--orange);">
+          <h4>2. SBP Gateway Onboarding: Sandbox vs. Live Keys (Days 15–55)</h4>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">Aggregators (<strong>Safepay, PayFast, JazzCash, Easypaisa, Raast</strong>) issue <strong>Sandbox API keys in 3–5 working days</strong> so our engineers integrate webhooks during the COD pilot. <strong>Live Production Keys</strong> unlock only after submitting: (a) live Terms, Privacy &amp; Refund URLs, (b) <strong>PCI-DSS SAQ-A</strong> attestation, and (c) a clean <strong>External VAPT Cyber Audit Report</strong>.</p>
+        </div>
+        <div class="zone-card" style="border-left:4px solid var(--emerald);">
+          <h4>3. T+2 to T+5 Settlement Lag &amp; 5–10% Rolling Reserve</h4>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">Card and wallet settlements take 2–5 banking days (plus a 5–10% rolling reserve held by acquiring banks for 90 days against chargebacks). Our ring-fenced <strong>PKR 20.0M Strategic Reserve</strong> bridges this gap so restaurants are paid reliably every Wednesday without cash-flow friction.</p>
+        </div>
+        <div class="zone-card" style="border-left:4px solid var(--blue);">
+          <h4>4. User Data Privacy, PECA &amp; Low-Latency Cloud Residency</h4>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">Customer phone numbers, addresses, GPS trails, and rider CNICs are protected under <strong>PECA</strong> &amp; Pakistan's data protection standards via <strong>AWS Middle East (me-south-1 Bahrain / me-central-1 UAE)</strong> (&lt;35ms ping to ISB/RWP), <strong>AES-256 column encryption</strong>, <strong>24-hour post-delivery GPS coordinate anonymization</strong>, and <strong>VoIP/number call-masking</strong>.</p>
+        </div>
+      </div>
+
+      <!-- Inline SVG Tokenized Security & Data-Flow Architecture -->
+      <div style="margin-top:14px;border:1px solid var(--border);border-radius:10px;padding:12px;background:#F8FAFC;">
+        <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;">Zero-Card-Touch Tokenized Payment &amp; Encrypted Data Architecture</div>
+        <svg viewBox="0 0 860 115" width="100%" height="115" style="display:block;">
+          <rect x="6" y="18" width="165" height="76" rx="8" fill="#0F172A"/>
+          <text x="88" y="46" fill="#FFFFFF" font-size="12" font-weight="700" text-anchor="middle">4 we-bites.pk Apps</text>
+          <text x="88" y="64" fill="#94A3B8" font-size="10" text-anchor="middle">TLS 1.3 + Cert Pinning</text>
+          <text x="88" y="80" fill="#34D399" font-size="10" text-anchor="middle">Call-Masked Numbers</text>
+
+          <line x1="171" y1="56" x2="225" y2="56" stroke="#F97316" stroke-width="2.5"/>
+          <polygon points="225,51 235,56 225,61" fill="#F97316"/>
+
+          <rect x="235" y="18" width="175" height="76" rx="8" fill="#FFFFFF" stroke="#F97316" stroke-width="2"/>
+          <text x="322" y="46" fill="#0F172A" font-size="12" font-weight="700" text-anchor="middle">Cloudflare WAF + API</text>
+          <text x="322" y="64" fill="#64748B" font-size="10" text-anchor="middle">AWS ME (Bahrain/UAE)</text>
+          <text x="322" y="80" fill="#2563EB" font-size="10" text-anchor="middle">AES-256 PII + 24h GPS Purge</text>
+
+          <line x1="410" y1="56" x2="464" y2="56" stroke="#10B981" stroke-width="2.5"/>
+          <polygon points="464,51 474,56 464,61" fill="#10B981"/>
+
+          <rect x="474" y="18" width="180" height="76" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+          <text x="564" y="46" fill="#065F46" font-size="12" font-weight="700" text-anchor="middle">SBP Payment Gateways</text>
+          <text x="564" y="64" fill="#047857" font-size="10" text-anchor="middle">Safepay / PayFast / Raast</text>
+          <text x="564" y="80" fill="#065F46" font-size="10" text-anchor="middle">PCI-DSS SAQ-A (Zero Card Storage)</text>
+
+          <line x1="654" y1="56" x2="704" y2="56" stroke="#0F172A" stroke-width="2.5"/>
+          <polygon points="704,51 714,56 704,61" fill="#0F172A"/>
+
+          <rect x="714" y="18" width="140" height="76" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="2"/>
+          <text x="784" y="46" fill="#9A3412" font-size="12" font-weight="700" text-anchor="middle">Corporate IBAN</text>
+          <text x="784" y="64" fill="#7C2D12" font-size="10" text-anchor="middle">T+2/T+5 Settlement</text>
+          <text x="784" y="80" fill="#9A3412" font-size="10" text-anchor="middle">Wed Vendor Payouts</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 3.2 Master Compliance, Banking & Registration Schedule -->
+    <div class="card" id="sec-compliance">
+      <div class="card-title">
+        <span>3.2 Master Compliance, Banking, Trademark &amp; Cyber Audit Schedule</span>
+        <span class="badge badge-green">All 5 Tracks Run in Days 1–60</span>
+      </div>
+      <p class="card-sub">Realistic Pakistani working-day timelines and budgeted PKR costs funded directly out of Tranche 1 (PKR 3.50M).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Regulatory / Technical Workstream</th>
+              <th>Governing Authority / Partner</th>
+              <th>Tentative Timeline</th>
+              <th class="right">Est. Cost (PKR)</th>
+              <th>Key Deliverable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">1</td>
+              <td><strong>Company Incorporation, NTN &amp; Corporate Bank Account</strong></td>
+              <td>SECP, FBR &amp; Commercial Bank (ISB)</td>
+              <td><strong>7–14 Working Days</strong></td>
+              <td class="right num">45,000 – 65,000</td>
+              <td>Pvt Ltd Certificate, NTN, Physical Site Sign-Off &amp; IBAN</td>
+            </tr>
+            <tr>
+              <td class="num">2</td>
+              <td><strong>Dual Sales Tax Registration (Islamabad + Punjab)</strong></td>
+              <td>FBR (ICT) + PRA (Punjab/RWP)</td>
+              <td><strong>5–10 Working Days</strong></td>
+              <td class="right num">25,000 – 40,000</td>
+              <td>Active STRN (FBR) &amp; PNTN (PRA) for split-jurisdiction billing</td>
+            </tr>
+            <tr>
+              <td class="num">3</td>
+              <td><strong>Logo &amp; Brand Trademark + .pk Domain Lock</strong></td>
+              <td>IPO Pakistan &amp; PKNIC</td>
+              <td><strong>7–14 Working Days</strong> (TM-1 receipt / ™)<br><span style="font-size:11px;color:var(--muted);">12–18 Mos for final ® certificate</span></td>
+              <td class="right num">60,000 – 90,000</td>
+              <td>TM-1 priority across Classes 9, 39, 42 &amp; 43 + we-bites.pk lock</td>
+            </tr>
+            <tr>
+              <td class="num">4</td>
+              <td><strong>Food Aggregator &amp; Vendor Hygiene Permits</strong></td>
+              <td>Islamabad Food Authority (IFA) + Punjab Food Authority (PFA)</td>
+              <td><strong>15–30 Working Days</strong></td>
+              <td class="right num">75,000 – 150,000</td>
+              <td>Aggregator permits + mandatory vendor PFA/IFA license gate</td>
+            </tr>
+            <tr>
+              <td class="num">5</td>
+              <td><strong>Full Cyber Audit, OWASP VAPT, PCI-DSS &amp; Gateway Sign-Off</strong></td>
+              <td>P@SHA / PEC / CREST-Certified Cyber Firm + SBP Gateways</td>
+              <td><strong>30–45 Calendar Days</strong> (Weeks 2–8 parallel)</td>
+              <td class="right num">350,000 – 450,000</td>
+              <td>4-App + API VAPT Sign-Off, SAQ-A &amp; Live Production Keys</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3.3 Twin Cities Taxation Breakdown & Interactive Calculator -->
+    <div class="card" id="sec-tax">
+      <div class="card-title">
+        <span>3.3 Twin Cities Dual-Tax Engine &amp; Live Order Tax Calculator (FBR vs. PRA)</span>
+        <span class="badge badge-blue">Automated Jurisdiction Routing</span>
+      </div>
+      <p class="card-sub">Because Islamabad falls under Federal (FBR) jurisdiction and Rawalpindi falls under Punjab Revenue Authority (PRA), our Admin Panel tags every restaurant by GPS polygon to apply the exact tax regime.</p>
+
+      <div class="grid-2">
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tax Component</th>
+                  <th>Islamabad (FBR / ICT)</th>
+                  <th>Rawalpindi (PRA / Punjab)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Restaurant Food GST / PST</strong></td>
+                  <td><strong>15% GST</strong> (collected on behalf of registered vendors)</td>
+                  <td><strong>16% PST</strong> Cash / <strong>5% PST</strong> on Card/Digital (PRA digital incentive)</td>
+                </tr>
+                <tr>
+                  <td><strong>Platform Commission &amp; Delivery Service Tax</strong></td>
+                  <td><strong>15% FED/GST</strong> on platform service fee</td>
+                  <td><strong>16% PRA Service Tax</strong> on platform commission &amp; delivery fee</td>
+                </tr>
+                <tr>
+                  <td><strong>Gateway &amp; Payment WHT</strong></td>
+                  <td><strong>1.5%–4% WHT</strong> (Section 153 / 236Y) on digital settlements</td>
+                  <td><strong>1.5%–4% WHT</strong> on digital settlements + PRA e-filing</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:11.5px;color:var(--muted);margin-top:8px;">*Note: Unregistered small eateries are onboarded under vendor-declared gross menu pricing while we-bites.pk remits FBR/PRA service tax strictly on our commission &amp; delivery fee.</p>
+        </div>
+
+        <div class="zone-card" style="background:#F8FAFC;">
+          <h4>🧮 Interactive Twin Cities Order Tax &amp; Net Payout Calculator</h4>
+          <div class="grid-2" style="margin-top:10px;gap:10px;">
+            <div>
+              <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:4px;">City Jurisdiction</label>
+              <select id="taxCity" onchange="calcOrderTax()" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:6px;font-weight:600;">
+                <option value="isb">Islamabad (FBR — 15% GST)</option>
+                <option value="rwp">Rawalpindi (PRA — 16% Cash / 5% Card)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:4px;">Payment Method</label>
+              <select id="taxPay" onchange="calcOrderTax()" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:6px;font-weight:600;">
+                <option value="cod">Cash on Delivery (COD)</option>
+                <option value="dig">Digital (Card / JazzCash / Raast)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label style="font-size:11.5px;font-weight:700;display:flex;justify-content:space-between;">
+              <span>Food Subtotal (PKR)</span>
+              <span class="num" id="taxFoodVal">PKR 1,150</span>
+            </label>
+            <input type="range" id="taxFood" min="500" max="5000" step="50" value="1150" oninput="calcOrderTax()" style="width:100%;accent-color:var(--orange);">
+          </div>
+          <div id="taxResultBox" style="margin-top:10px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:12px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.4 Interactive 60-Day Pilot Gantt & PKR 3.5M Micro-Budget -->
+    <div class="card">
+      <div class="card-title">
+        <span>3.4 60-Day Compliance-First Pilot Execution Gantt (Weeks 1–8) &amp; PKR 3.50M Budget</span>
+        <span class="badge badge-amber">Tranche 1 Governance</span>
+      </div>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Parallel Track</th>
+              <th>Weeks 1–2 (Foundation)</th>
+              <th>Weeks 3–4 (Sandbox &amp; Soft Launch)</th>
+              <th>Weeks 5–6 (Live Zone Stress Test)</th>
+              <th>Weeks 7–8 (Audit &amp; Go/No-Go)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Legal, Tax &amp; IP</strong></td>
+              <td>SECP Pvt Ltd, NTN, HQ Lease &amp; IPO TM-1 Filing</td>
+              <td>Corporate Bank Site Visit, IBAN + FBR/PRA Activation</td>
+              <td>IFA &amp; PFA Aggregator Permits + 30 Vendor Agreements</td>
+              <td>Compliance Binder &amp; Board Audit Verification</td>
+            </tr>
+            <tr>
+              <td><strong>Security &amp; Cloud</strong></td>
+              <td>AWS ME Deployment, Cloudflare WAF &amp; AES-256</td>
+              <td>VoIP Call-Masking &amp; 24h GPS Anonymizer Live</td>
+              <td>Internal Pre-Audit Fix &amp; Device-ID Fraud Rules</td>
+              <td><strong>External OWASP VAPT Report &amp; PCI-DSS SAQ-A</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Banking &amp; Gateways</strong></td>
+              <td>Gateway KYC Applications (Safepay, PayFast, Raast)</td>
+              <td>Sandbox API Integration &amp; Webhook Testing</td>
+              <td>Penny-Drop Settlement &amp; Chargeback Flow Test</td>
+              <td><strong>Live Production Keys Activated at Day 60</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Zone 1 Field Ops</strong></td>
+              <td>Hire 9 Core Staff &amp; Onboard 30 Zone-1 Restaurants</td>
+              <td>Onboard 18 Riders + <strong>COD-Only Soft Launch</strong></td>
+              <td>Scale to 110→150 Orders/Day + PKR 15k COD Cap Test</td>
+              <td>Hit &lt;38 min SLA &amp; &lt;2.5% COD Leakage Gate</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi-tile">
+          <span>Legal, Tax, IP &amp; Licenses</span>
+          <strong class="num">PKR 345,000</strong>
+          <small>SECP, FBR/PRA, IPO TM-1, IFA/PFA</small>
+        </div>
+        <div class="kpi-tile">
+          <span>Cyber VAPT &amp; Cloud (60d)</span>
+          <strong class="num">PKR 580,000</strong>
+          <small>External VAPT (420k) + AWS/WAF (160k)</small>
+        </div>
+        <div class="kpi-tile">
+          <span>HQ Setup, Payroll &amp; Gear</span>
+          <strong class="num">PKR 1,725,000</strong>
+          <small>60d Core Team + Office + 18 Rider Kits</small>
+        </div>
+        <div class="kpi-tile">
+          <span>Pilot Subsidies &amp; Buffer</span>
+          <strong class="num">PKR 850,000</strong>
+          <small>6,600 Pilot Orders + Contingency = 3.50M</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.5 Interactive Day-60 Go/No-Go Gate & 4-Pillar Audit Checklist -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>3.5 Day-60 Go/No-Go Gate Simulator</span>
+          <span class="badge badge-orange">Tranche 2 Unlock Control</span>
+        </div>
+        <p class="card-sub">Toggle all 6 mandatory readiness criteria below to verify whether Tranche 2 (PKR 36.50M) can be released for Month-1 expansion.</p>
+        <div id="gateList">
+          <label class="check-row"><input type="checkbox" class="gate-chk" checked onchange="evalGate()"><span><strong>Clean External OWASP VAPT Cyber Audit</strong> across all 4 apps &amp; APIs (Zero Critical/High flaws)</span></label>
+          <label class="check-row"><input type="checkbox" class="gate-chk" checked onchange="evalGate()"><span><strong>Live SBP Gateway Production Keys</strong> active (Safepay / PayFast / Raast + PCI-DSS SAQ-A)</span></label>
+          <label class="check-row"><input type="checkbox" class="gate-chk" checked onchange="evalGate()"><span><strong>IFA &amp; PFA Permits + IPO TM-1 Receipt</strong> &amp; dual FBR/PRA tax invoicing verified</span></label>
+          <label class="check-row"><input type="checkbox" class="gate-chk" checked onchange="evalGate()"><span><strong>Sustained ≥150 Daily Orders</strong> across Zone 1 during Days 45–60</span></label>
+          <label class="check-row"><input type="checkbox" class="gate-chk" checked onchange="evalGate()"><span><strong>Average Delivery Time &lt;38 Minutes</strong> with ≥92% restaurant acceptance rate</span></label>
+          <label class="check-row"><input type="checkbox" class="gate-chk" checked onchange="evalGate()"><span><strong>COD Cash Leakage &lt;2.5%</strong> under PKR 15,000 rider wallet auto-lock</span></label>
+        </div>
+        <div id="gateBanner" class="gate-banner gate-pass">✅ ALL 6 GATES PASSED — UNLOCK TRANCHE 2 (PKR 36.50M) FOR MONTH 1</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>3.6 4-Pillar Security &amp; Compliance Audit Checklist</span>
+          <span class="badge badge-green" id="auditPctBadge">75% Complete</span>
+        </div>
+        <p class="card-sub">Track technical and regulatory sign-off items prior to switching on live digital payments.</p>
+        <div class="progress-track"><div class="progress-fill" id="auditBar" style="width:75%;"></div></div>
+        <div id="auditList">
+          <label class="check-row"><input type="checkbox" class="aud-chk" checked onchange="updateAuditBar()"><span><strong>App &amp; API Hardening:</strong> JWT rotation, RBAC separation (Rider vs. Admin), rate-limiting &amp; SSL pinning</span></label>
+          <label class="check-row"><input type="checkbox" class="aud-chk" checked onchange="updateAuditBar()"><span><strong>Payment Tokenization:</strong> Zero raw PAN/CVV storage; HMAC-SHA256 webhook signature verification</span></label>
+          <label class="check-row"><input type="checkbox" class="aud-chk" checked onchange="updateAuditBar()"><span><strong>PECA Data Privacy Controls:</strong> AES-256 PII encryption, VoIP call-masking &amp; 24h GPS purge cron job</span></label>
+          <label class="check-row"><input type="checkbox" class="aud-chk" onchange="updateAuditBar()"><span><strong>Third-Party VAPT Sign-Off:</strong> Formal remediation re-test certificate signed by CREST/OSCP auditor</span></label>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div><!-- End Container -->
+
+<script>
+// ==================== DATA & STATE ====================
+const ZONES = [
+  { id: 1, name: "Zone 1: Islamabad F-7 & F-8 (Jinnah Super / F-8 Markaz)", city: "Islamabad", phase: "pilot", rest: 35, riders: 22, area: "8.5 sq km", note: "Day 1–60 Pilot Core • High AOV & dense offices" },
+  { id: 2, name: "Zone 2: Islamabad F-6 & Blue Area", city: "Islamabad", phase: "m1", rest: 40, riders: 28, area: "9.0 sq km", note: "M1 Launch • Corporate lunch & embassy demand" },
+  { id: 3, name: "Zone 3: Islamabad F-10 & F-11 Markaz", city: "Islamabad", phase: "m1", rest: 42, riders: 28, area: "9.5 sq km", note: "M1 Launch • High residential dinner density" },
+  { id: 4, name: "Zone 4: Islamabad G-8, G-9 & G-10", city: "Islamabad", phase: "m2", rest: 45, riders: 35, area: "9.8 sq km", note: "M2 Expansion • High order frequency + Rider Hub A" },
+  { id: 5, name: "Zone 5: Islamabad I-8 & Rawalpindi DHA Phase 2", city: "ISB / RWP", phase: "m2", rest: 42, riders: 32, area: "10.0 sq km", note: "M2 Expansion • Bridges Expressway corridor" },
+  { id: 6, name: "Zone 6: Bahria Town Phases 1–4 (RWP)", city: "Rawalpindi", phase: "m3", rest: 48, riders: 38, area: "9.5 sq km", note: "M3 Expansion • Civic Center hub + Rider Hub B" },
+  { id: 7, name: "Zone 7: Bahria Town Phases 7 & 8 (RWP)", city: "Rawalpindi", phase: "m3", rest: 44, riders: 36, area: "10.0 sq km", note: "M3 Expansion • Fast-growing family households" },
+  { id: 8, name: "Zone 8: Saddar & Chaklala Scheme III (RWP)", city: "Rawalpindi", phase: "m6", rest: 46, riders: 36, area: "8.8 sq km", note: "M4–M6 Rollout • Heritage food streets & cantt" },
+  { id: 9, name: "Zone 9: Satellite Town & Commercial Market (RWP)", city: "Rawalpindi", phase: "m6", rest: 48, riders: 35, area: "8.5 sq km", note: "M4–M6 Rollout • High student & late-night volume" },
+  { id: 10, name: "Zone 10: Islamabad G-11, G-13 & B-17 Corridor", city: "Islamabad", phase: "m6", rest: 38, riders: 30, area: "10.0 sq km", note: "M4–M6 Rollout + Off-Peak Quick Commerce (3–7 PM)" }
+];
+
+const PHASE_ORDER = { pilot: 1, m1: 2, m2: 3, m3: 4, m6: 5 };
+const PHASE_LABELS = { pilot: "60d Pilot", m1: "Month 1", m2: "Month 2", m3: "Month 3", m6: "Months 4–6" };
+
+let latestPeriods = [];
+
+// ==================== NAVIGATION & UI HELPERS ====================
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
+  if (tabId === 'tab2') {
+    setTimeout(() => { recalcModel(); }, 30);
+  }
+}
+
+function toggleSnapshot() {
+  const body = document.getElementById('snapshotBody');
+  const txt = document.getElementById('snapToggleText');
+  body.classList.toggle('hidden');
+  txt.textContent = body.classList.contains('hidden') ? 'Expand ▼' : 'Collapse ▲';
+}
+
+function jumpTo(tabId, secId) {
+  switchTab(tabId);
+  setTimeout(() => {
+    const el = document.getElementById(secId);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+}
+
+function toggleAcc(btn) {
+  const content = btn.nextElementSibling;
+  const isOpen = content.classList.contains('open');
+  content.classList.toggle('open');
+  btn.querySelector('span').textContent = isOpen ? '+' : '−';
+}
+
+function renderZones(filter) {
+  const grid = document.getElementById('zoneGrid');
+  const maxRank = filter === 'all' ? 5 : PHASE_ORDER[filter];
+  const filtered = ZONES.filter(z => PHASE_ORDER[z.phase] <= maxRank);
+  grid.innerHTML = filtered.map(z => `
+    <div class="zone-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <span class="badge badge-orange">${PHASE_LABELS[z.phase]}</span>
+        <span class="badge badge-blue">${z.city} • ${z.area}</span>
+      </div>
+      <h4>${z.name}</h4>
+      <p style="font-size:12px;color:var(--muted);">${z.note}</p>
+      <div class="zone-meta">
+        <span>🍽️ <strong>${z.rest}</strong> Restaurants</span>
+        <span>🛵 <strong>${z.riders}</strong> Active Riders</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterZones(phase, btn) {
+  document.querySelectorAll('#zoneFilters .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderZones(phase);
+}
+
+// ==================== FINANCIAL MODEL ENGINE ====================
+function fmtPKR(val) {
+  const sign = val < 0 ? '-' : '';
+  const abs = Math.round(Math.abs(val));
+  return sign + abs.toLocaleString('en-US');
+}
+
+function fmtM(val) {
+  return 'PKR ' + (val / 1000000).toFixed(2) + 'M';
+}
+
+function syncControl(key, source) {
+  const sl = document.getElementById('sl_' + key);
+  const inp = document.getElementById('in_' + key);
+  if (source === 'range') inp.value = sl.value;
+  else sl.value = inp.value;
+  recalcModel();
+}
+
+function applyPreset(type) {
+  const presets = {
+    conservative: { cap: 60000000, res: 20000000, aov: 1050, comm: 16.5, fee: 70, rider: 150, api: 24, tax: 14, m6ord: 2500, oh: 105, mkt: 110 },
+    baseline:     { cap: 60000000, res: 20000000, aov: 1150, comm: 18.0, fee: 75, rider: 145, api: 23, tax: 12, m6ord: 3300, oh: 100, mkt: 100 },
+    aggressive:   { cap: 60000000, res: 20000000, aov: 1250, comm: 19.5, fee: 80, rider: 140, api: 22, tax: 12, m6ord: 4400, oh: 105, mkt: 115 }
+  };
+  const p = presets[type];
+  Object.keys(p).forEach(k => {
+    document.getElementById('sl_' + k).value = p[k];
+    document.getElementById('in_' + k).value = p[k];
+  });
+  recalcModel();
+}
+
+function recalcModel() {
+  const cap   = parseFloat(document.getElementById('in_cap').value) || 60000000;
+  const res   = parseFloat(document.getElementById('in_res').value) || 20000000;
+  const aov   = parseFloat(document.getElementById('in_aov').value) || 1150;
+  const comm  = (parseFloat(document.getElementById('in_comm').value) || 18) / 100;
+  const fee   = parseFloat(document.getElementById('in_fee').value) || 75;
+  const rider = parseFloat(document.getElementById('in_rider').value) || 145;
+  const api   = parseFloat(document.getElementById('in_api').value) || 23;
+  const tax   = parseFloat(document.getElementById('in_tax').value) || 12;
+  const m6ord = parseFloat(document.getElementById('in_m6ord').value) || 3300;
+  const ohMul = (parseFloat(document.getElementById('in_oh').value) || 100) / 100;
+  const mkMul = (parseFloat(document.getElementById('in_mkt').value) || 100) / 100;
+
+  const grossTakePerOrder = (aov * comm) + fee;
+  const directCostPerOrder = rider + api + tax;
+  const netCMPerOrder = grossTakePerOrder - directCostPerOrder;
+
+  // Trajectory ratios from M1 (420/day) to M6 target
+  const baseCurve = [420, 780, 1280, 1900, 2580, 3300];
+  const scaleFactor = m6ord / 3300;
+  const mOrders = baseCurve.map(v => Math.round(v * scaleFactor));
+
+  const specs = [
+    { label: "60d Pilot (2M)", days: 60, zones: 1,  daily: 110,        payroll: 1480000, rentCloud: 490000, legalAudit: 925000, mktBase: 660000,  capex: 320000 },
+    { label: "Month 1",        days: 30, zones: 3,  daily: mOrders[0], payroll: 1240000, rentCloud: 340000, legalAudit: 140000, mktBase: 1450000, capex: 900000 },
+    { label: "Month 2",        days: 30, zones: 5,  daily: mOrders[1], payroll: 1420000, rentCloud: 380000, legalAudit: 120000, mktBase: 1850000, capex: 650000 },
+    { label: "Month 3",        days: 30, zones: 7,  daily: mOrders[2], payroll: 1640000, rentCloud: 420000, legalAudit: 120000, mktBase: 2150000, capex: 650000 },
+    { label: "Month 4",        days: 30, zones: 9,  daily: mOrders[3], payroll: 1820000, rentCloud: 460000, legalAudit: 110000, mktBase: 2250000, capex: 380000 },
+    { label: "Month 5",        days: 30, zones: 10, daily: mOrders[4], payroll: 1980000, rentCloud: 500000, legalAudit: 110000, mktBase: 2100000, capex: 180000 },
+    { label: "Month 6",        days: 30, zones: 10, daily: mOrders[5], payroll: 2130000, rentCloud: 540000, legalAudit: 110000, mktBase: 1950000, capex: 120000 }
+  ];
+
+  let cumCash = cap;
+  let breakEvenMonth = "Post-M6";
+  let scaleTotals = { orders: 0, gmv: 0, rev: 0, dir: 0, cm: 0, pay: 0, rc: 0, leg: 0, mkt: 0, capex: 0, net: 0 };
+
+  latestPeriods = specs.map((s, idx) => {
+    const totalOrders = s.daily * s.days;
+    const gmv = totalOrders * aov;
+    const rev = totalOrders * grossTakePerOrder;
+    const dir = totalOrders * directCostPerOrder;
+    const cm  = rev - dir;
+
+    const pay = Math.round(s.payroll * ohMul);
+    const rc  = Math.round(s.rentCloud * ohMul);
+    const leg = Math.round(s.legalAudit * ohMul);
+    const mkt = Math.round(s.mktBase * mkMul);
+    const capex = s.capex;
+
+    const totalOpEx = dir + pay + rc + leg + mkt + capex;
+    const netCash = rev - totalOpEx;
+    cumCash += netCash;
+
+    if (idx >= 1 && netCash >= 0 && breakEvenMonth === "Post-M6") {
+      breakEvenMonth = s.label;
+    }
+    if (idx >= 1) {
+      scaleTotals.orders += totalOrders;
+      scaleTotals.gmv += gmv;
+      scaleTotals.rev += rev;
+      scaleTotals.dir += dir;
+      scaleTotals.cm += cm;
+      scaleTotals.pay += pay;
+      scaleTotals.rc += rc;
+      scaleTotals.leg += leg;
+      scaleTotals.mkt += mkt;
+      scaleTotals.capex += capex;
+      scaleTotals.net += netCash;
+    }
+
+    return { ...s, totalOrders, gmv, rev, dir, cm, pay, rc, leg, mkt, capex, totalOpEx, netCash, cumCash };
+  });
+
+  // Render Table
+  const tbody = document.getElementById('finTableBody');
+  const rows = [
+    { name: "Active Delivery Zones", fn: p => p.zones, tot: "10 Zones" },
+    { name: "Avg Daily Orders", fn: p => fmtPKR(p.daily), tot: fmtPKR(Math.round(scaleTotals.orders / 180)) + "/d" },
+    { name: "Gross Merchandise Value (GMV)", fn: p => fmtPKR(p.gmv), tot: fmtPKR(scaleTotals.gmv) },
+    { name: "Net Platform Revenue (Comm + Fees)", fn: p => fmtPKR(p.rev), tot: fmtPKR(scaleTotals.rev), cls: "row-highlight" },
+    { name: "Direct Rider, Gateway/API & Tax Cost", fn: p => fmtPKR(-p.dir), tot: fmtPKR(-scaleTotals.dir) },
+    { name: "Gross Contribution Margin", fn: p => fmtPKR(p.cm), tot: fmtPKR(scaleTotals.cm), cls: "row-highlight" },
+    { name: "Tech, Support, Ops & Sales Payroll", fn: p => fmtPKR(-p.pay), tot: fmtPKR(-scaleTotals.pay) },
+    { name: "HQ Rent, Hubs, Utilities & Cloud", fn: p => fmtPKR(-p.rc), tot: fmtPKR(-scaleTotals.rc) },
+    { name: "Cyber Audits, Licenses & Legal", fn: p => fmtPKR(-p.leg), tot: fmtPKR(-scaleTotals.leg) },
+    { name: "Marketing, Vouchers & QR Promos", fn: p => fmtPKR(-p.mkt), tot: fmtPKR(-scaleTotals.mkt) },
+    { name: "Fleet Onboarding & Thermal Bag CAPEX", fn: p => fmtPKR(-p.capex), tot: fmtPKR(-scaleTotals.capex) },
+    { name: "Monthly Net Cash Flow", fn: p => fmtPKR(p.netCash), tot: fmtPKR(scaleTotals.net), cls: "row-total", color: true },
+    { name: "Cumulative Cash & Reserve Remaining", fn: p => fmtPKR(p.cumCash), tot: fmtPKR(latestPeriods[6].cumCash), cls: "row-total" }
+  ];
+
+  tbody.innerHTML = rows.map(r => `
+    <tr class="${r.cls || ''}">
+      <td>${r.name}</td>
+      ${latestPeriods.map(p => {
+        const val = r.fn(p);
+        const sty = r.color ? (p.netCash >= 0 ? 'color:#059669;' : 'color:#DC2626;') : '';
+        return `<td class="right num" style="${sty}">${val}</td>`;
+      }).join('')}
+      <td class="right num">${r.tot}</td>
+    </tr>
+  `).join('');
+
+  // Update KPI Cards & Top Bar
+  const endCash = latestPeriods[6].cumCash;
+  const totalUtilized = cap - endCash;
+  const m6FixedPlusMkt = latestPeriods[6].pay + latestPeriods[6].rc + latestPeriods[6].leg + latestPeriods[6].mkt;
+  const beDailyOrders = netCMPerOrder > 0 ? Math.ceil((m6FixedPlusMkt / 30) / netCMPerOrder) : 99999;
+  const annualizedGMV = latestPeriods[6].gmv * 12;
+
+  document.getElementById('topTotalCap').textContent = fmtM(cap);
+  document.getElementById('topBreakeven').textContent = breakEvenMonth;
+  document.getElementById('topEndCash').textContent = fmtM(endCash);
+  document.getElementById('topEndCash').className = 'num ' + (endCash >= res ? 'ok' : 'warn');
+
+  document.getElementById('kpi_cm').textContent = 'PKR ' + netCMPerOrder.toFixed(2);
+  document.getElementById('kpi_cm_pct').textContent = ((netCMPerOrder / aov) * 100).toFixed(2) + '% of AOV • Gross Take: PKR ' + Math.round(grossTakePerOrder);
+  document.getElementById('kpi_burn').textContent = fmtM(totalUtilized);
+  document.getElementById('kpi_burn_sub').textContent = 'Includes PKR ' + ((320000 + scaleTotals.capex) / 1000000).toFixed(2) + 'M Fleet CAPEX';
+  document.getElementById('kpi_end').textContent = fmtM(endCash);
+  document.getElementById('kpi_res_status').textContent = endCash >= res ? `${fmtM(res)} Reserve 100% Intact` : `⚠️ Dips into ${fmtM(res)} Reserve`;
+  document.getElementById('kpi_be').textContent = `${breakEvenMonth} (${fmtPKR(beDailyOrders)}/day)`;
+  document.getElementById('kpi_gmv_run').textContent = 'Annualized M6 GMV: PKR ' + (annualizedGMV / 1000000000).toFixed(2) + 'B';
+
+  drawTrajectoryChart(latestPeriods);
+  drawWaterfallChart(aov, aov * comm, fee, rider, api, tax, netCMPerOrder);
+}
+
+// ==================== CANVAS CHARTS ====================
+function drawTrajectoryChart(periods) {
+  const canvas = document.getElementById('chartTrajectory');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const padL = 58, padR = 20, padT = 26, padB = 38;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const maxVal = Math.max(...periods.map(p => Math.max(p.rev, p.totalOpEx, p.cumCash)), 10000000);
+  const yScale = v => padT + plotH - (Math.max(0, v) / maxVal) * plotH;
+
+  // Gridlines
+  ctx.strokeStyle = '#E2E8F0';
+  ctx.lineWidth = 1;
+  ctx.fillStyle = '#64748B';
+  ctx.font = '10px sans-serif';
+  for (let i = 0; i <= 4; i++) {
+    const val = (maxVal / 4) * i;
+    const y = yScale(val);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillText((val / 1000000).toFixed(1) + 'M', 6, y + 3);
+  }
+
+  const slotW = plotW / periods.length;
+  const barW = Math.min(20, slotW * 0.28);
+  const hitBoxes = [];
+
+  periods.forEach((p, i) => {
+    const cx = padL + slotW * i + slotW / 2;
+    // Revenue Bar (Orange)
+    const yRev = yScale(p.rev);
+    ctx.fillStyle = '#F97316';
+    ctx.fillRect(cx - barW - 2, yRev, barW, padT + plotH - yRev);
+
+    // OpEx Bar (Navy)
+    const yOp = yScale(p.totalOpEx);
+    ctx.fillStyle = '#1E293B';
+    ctx.fillRect(cx + 2, yOp, barW, padT + plotH - yOp);
+
+    // X Label
+    ctx.fillStyle = '#0F172A';
+    ctx.font = 'bold 10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(p.label.replace(' (2M)', ''), cx, H - 14);
+
+    hitBoxes.push({ x1: cx - slotW / 2, x2: cx + slotW / 2, p });
+  });
+
+  // Cumulative Cash Line (Emerald)
+  ctx.strokeStyle = '#10B981';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  periods.forEach((p, i) => {
+    const cx = padL + slotW * i + slotW / 2;
+    const cy = yScale(p.cumCash);
+    if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+  });
+  ctx.stroke();
+
+  periods.forEach((p, i) => {
+    const cx = padL + slotW * i + slotW / 2;
+    const cy = yScale(p.cumCash);
+    ctx.fillStyle = '#10B981';
+    ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+  });
+
+  // Legend
+  ctx.textAlign = 'left';
+  ctx.font = 'bold 10px sans-serif';
+  ctx.fillStyle = '#F97316'; ctx.fillRect(padL, 8, 10, 10); ctx.fillStyle = '#0F172A'; ctx.fillText('Net Revenue', padL + 14, 17);
+  ctx.fillStyle = '#1E293B'; ctx.fillRect(padL + 95, 8, 10, 10); ctx.fillStyle = '#0F172A'; ctx.fillText('Total OpEx + CAPEX', padL + 109, 17);
+  ctx.fillStyle = '#10B981'; ctx.fillRect(padL + 225, 8, 10, 10); ctx.fillStyle = '#0F172A'; ctx.fillText('Cumulative Cash', padL + 239, 17);
+
+  canvas.onmousemove = e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * (W / rect.width);
+    const hit = hitBoxes.find(b => mx >= b.x1 && mx <= b.x2);
+    if (hit) {
+      const p = hit.p;
+      document.getElementById('chart1Tip').textContent =
+        `${p.label}: Rev ${fmtM(p.rev)} | OpEx ${fmtM(p.totalOpEx)} | Net ${fmtM(p.netCash)} | Cash Left ${fmtM(p.cumCash)}`;
+    }
+  };
+}
+
+function drawWaterfallChart(aov, commAmt, fee, rider, api, tax, netCM) {
+  const canvas = document.getElementById('chartWaterfall');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const items = [
+    { label: 'Gross AOV', val: aov, color: '#64748B' },
+    { label: 'Comm (' + Math.round((commAmt / aov) * 100) + '%)', val: commAmt, color: '#F97316' },
+    { label: 'Cust Fee', val: fee, color: '#FB923C' },
+    { label: 'Rider Pay', val: -rider, color: '#EF4444' },
+    { label: 'GW/SMS/Map', val: -api, color: '#F59E0B' },
+    { label: 'Tax/WHT', val: -tax, color: '#B91C1C' },
+    { label: 'Net Margin', val: netCM, color: netCM >= 0 ? '#10B981' : '#EF4444' }
+  ];
+
+  const padL = 48, padR = 16, padT = 24, padB = 38;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const maxV = Math.max(aov, 1200);
+  const yScale = v => padT + plotH - (Math.max(0, Math.abs(v)) / maxV) * plotH;
+
+  ctx.strokeStyle = '#E2E8F0';
+  ctx.fillStyle = '#64748B';
+  ctx.font = '10px sans-serif';
+  for (let i = 0; i <= 4; i++) {
+    const val = (maxV / 4) * i;
+    const y = yScale(val);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillText(Math.round(val), 8, y + 3);
+  }
+
+  const slotW = plotW / items.length;
+  const barW = Math.min(44, slotW * 0.62);
+  const bars = [];
+
+  items.forEach((it, i) => {
+    const cx = padL + slotW * i + slotW / 2;
+    const topY = yScale(it.val);
+    const barH = Math.max(4, padT + plotH - topY);
+    ctx.fillStyle = it.color;
+    ctx.fillRect(cx - barW / 2, topY, barW, barH);
+
+    ctx.fillStyle = '#0F172A';
+    ctx.font = 'bold 10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText((it.val >= 0 ? '' : '-') + 'PKR ' + Math.round(Math.abs(it.val)), cx, topY - 5);
+    ctx.fillText(it.label, cx, H - 14);
+
+    bars.push({ x1: cx - slotW / 2, x2: cx + slotW / 2, it });
+  });
+
+  canvas.onmousemove = e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * (W / rect.width);
+    const hit = bars.find(b => mx >= b.x1 && mx <= b.x2);
+    if (hit) {
+      document.getElementById('chart2Tip').textContent =
+        `${hit.it.label}: PKR ${hit.it.val.toFixed(2)} per order (${((hit.it.val / aov) * 100).toFixed(1)}% of AOV)`;
+    }
+  };
+}
+
+function exportCSV() {
+  if (!latestPeriods.length) return;
+  const headers = ["Metric", ...latestPeriods.map(p => p.label)];
+  const lines = [
+    headers.join(","),
+    ["Active Zones", ...latestPeriods.map(p => p.zones)].join(","),
+    ["Avg Daily Orders", ...latestPeriods.map(p => p.daily)].join(","),
+    ["Gross GMV (PKR)", ...latestPeriods.map(p => Math.round(p.gmv))].join(","),
+    ["Net Platform Revenue (PKR)", ...latestPeriods.map(p => Math.round(p.rev))].join(","),
+    ["Direct Delivery & API Costs (PKR)", ...latestPeriods.map(p => Math.round(p.dir))].join(","),
+    ["Gross Contribution Margin (PKR)", ...latestPeriods.map(p => Math.round(p.cm))].join(","),
+    ["Fixed Overhead & Payroll (PKR)", ...latestPeriods.map(p => p.pay + p.rc + p.leg)].join(","),
+    ["Marketing & Vouchers (PKR)", ...latestPeriods.map(p => p.mkt)].join(","),
+    ["Fleet CAPEX (PKR)", ...latestPeriods.map(p => p.capex)].join(","),
+    ["Net Cash Flow (PKR)", ...latestPeriods.map(p => Math.round(p.netCash))].join(","),
+    ["Cumulative Cash Remaining (PKR)", ...latestPeriods.map(p => Math.round(p.cumCash))].join(",")
+  ];
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "we-bites-pk-financial-model.csv";
+  link.click();
+}
+
+// ==================== TAB 3 CALCULATOR & GATES ====================
+function calcOrderTax() {
+  const city = document.getElementById('taxCity').value;
+  const pay  = document.getElementById('taxPay').value;
+  const food = parseFloat(document.getElementById('taxFood').value) || 1150;
+  document.getElementById('taxFoodVal').textContent = 'PKR ' + food.toLocaleString('en-US');
+
+  const commRate = (parseFloat(document.getElementById('in_comm').value) || 18) / 100;
+  const delFee   = parseFloat(document.getElementById('in_fee').value) || 75;
+
+  const foodTaxRate = city === 'isb' ? 0.15 : (pay === 'dig' ? 0.05 : 0.16);
+  const svcTaxRate  = city === 'isb' ? 0.15 : 0.16;
+
+  const foodTax = food * foodTaxRate;
+  const custTotal = food + foodTax + delFee;
+  const grossComm = food * commRate;
+  const svcTaxOnPlatform = (grossComm + delFee) * svcTaxRate;
+  const gwFee = pay === 'dig' ? custTotal * 0.022 : 0;
+  const whtDeducted = pay === 'dig' ? custTotal * 0.02 : 0;
+  const vendorPayout = food + foodTax - grossComm;
+
+  document.getElementById('taxResultBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Customer Total Paid:</span><strong class="num">PKR ${Math.round(custTotal).toLocaleString()}</strong></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Vendor Food Tax (${(foodTaxRate*100).toFixed(0)}% ${city === 'isb' ? 'FBR' : 'PRA'}):</span><span class="num">PKR ${Math.round(foodTax)}</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Platform Service Tax (${(svcTaxRate*100).toFixed(0)}% on Comm+Fee):</span><span class="num">PKR ${Math.round(svcTaxOnPlatform)}</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Gateway Fee (2.2%) + WHT (2.0%):</span><span class="num">PKR ${Math.round(gwFee + whtDeducted)}</span></div>
+    <div style="display:flex;justify-content:space-between;padding-top:5px;border-top:1px dashed var(--border);color:#065F46;"><span><strong>Net Wednesday Payout to Restaurant:</strong></span><strong class="num">PKR ${Math.round(vendorPayout).toLocaleString()}</strong></div>
+  `;
+}
+
+function evalGate() {
+  const chks = document.querySelectorAll('.gate-chk');
+  const passed = Array.from(chks).filter(c => c.checked).length;
+  const banner = document.getElementById('gateBanner');
+  if (passed === chks.length) {
+    banner.className = 'gate-banner gate-pass';
+    banner.textContent = `✅ ALL ${chks.length} GATES PASSED — UNLOCK TRANCHE 2 (PKR 36.50M) FOR MONTH 1`;
+  } else {
+    banner.className = 'gate-banner gate-hold';
+    banner.textContent = `⚠️ ${passed}/${chks.length} GATES PASSED — HOLD TRANCHE 2 & EXTEND PILOT REMEDIATION`;
+  }
+}
+
+function updateAuditBar() {
+  const chks = document.querySelectorAll('.aud-chk');
+  const done = Array.from(chks).filter(c => c.checked).length;
+  const pct = Math.round((done / chks.length) * 100);
+  document.getElementById('auditBar').style.width = pct + '%';
+  document.getElementById('auditPctBadge').textContent = pct + '% Complete';
+}
+
+// ==================== INITIALIZE ====================
+document.addEventListener('DOMContentLoaded', () => {
+  renderZones('all');
+  recalcModel();
+  calcOrderTax();
+  evalGate();
+  updateAuditBar();
+});
+</script>
+</body>
+</html>
